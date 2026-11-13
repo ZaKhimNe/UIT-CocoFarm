@@ -1,0 +1,4 @@
+tag,model,n_trades_old,sharpe_obs_old,ci_lower_old,ci_upper_old,median_bs_old,p_positive_old,p_above_1_old,n_boot_old,n_trades_new,sharpe_obs_new,ci_lower_new,ci_upper_new,median_bs_new,p_positive_new,p_above_1_new,n_boot_new
+coffee_daily,Stack,139,0.795,-0.3266,1.9158,0.7894,0.9173,0.3601,10000,107,0.4742,-0.6683,1.5827,0.479,0.7995,0.1726,10000
+coffee_weekly,Binary RF,232,0.5615,-0.3589,1.4893,0.5613,0.8852,0.173,10000,232,0.5508,-0.3717,1.4385,0.5557,0.8797,0.1621,10000
+corn_daily,MC RF L/S,98,0.3317,-0.8023,1.4505,0.3259,0.7174,0.1166,10000,98,0.5077,-0.6067,1.6373,0.5055,0.8125,0.1967,10000

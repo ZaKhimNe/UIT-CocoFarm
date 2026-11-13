@@ -1,0 +1,102 @@
+version: "3.9"
+
+# Shared base config — all pipeline services inherit this
+# Thư mục: dataset/ (01–12), hoc-may-thong-ke/ (13–18, 21, 25, 20), archive/ (19*, 22–24, 04b, 20b — không chạy)
+x-pipeline-base: &pipeline-base
+  build: .
+  volumes:
+    - ./dataset/data:/app/dataset/data                    # raw → interim → processed
+    - ./dataset/config:/app/dataset/config                # coordinates, expiry_policy, lag_config (12 ghi)
+    - ./dataset/docs:/app/dataset/docs                    # PIPELINE_REPORT_v2.md, biểu đồ CCF
+    - ./hoc-may-thong-ke/data:/app/hoc-may-thong-ke/data  # tensors/{binary,multiclass_soft,regression}
+    - ./hoc-may-thong-ke/models:/app/hoc-may-thong-ke/models
+    - ./archive:/app/archive:ro                           # 20 đọc kết quả backtest đã lưu trữ
+    - ./logs:/app/logs
+  environment:
+    - PYTHONUNBUFFERED=1
+
+services:
+
+  # ── Stage 1: Raw data ingestion (01–04) ───────────────────────────────────
+  # Pulls market, weather, macro, extra, farming data from external APIs
+  # Runtime: ~5–10 min (network-bound)
+  ingest:
+    <<: *pipeline-base
+    command: python dataset/run_pipeline.py --from 01 --to 04
+
+  # ── Stage 2: Preprocessing + integration (05–10, 11 → 12 → 11) ───────────
+  # Requires: dataset/data/raw/ from stage ingest
+  # Runtime: ~3–5 min
+  preproc:
+    <<: *pipeline-base
+    command: python dataset/run_pipeline.py --from 05
+
+  # ── Stage 3: Tensor packing (13/b/c) ──────────────────────────────────────
+  # 70/10/20 split + embargo + null-importance feature selection + 3D tensors
+  # Requires: dataset/data/processed/ from stage preproc
+  # Runtime: ~2–3 min
+  tensors:
+    <<: *pipeline-base
+    command: >
+      bash -c "
+        python hoc-may-thong-ke/src/13_tensor_packing.py &&
+        python hoc-may-thong-ke/src/13b_tensor_packing_mc.py &&
+        python hoc-may-thong-ke/src/13c_tensor_packing_reg.py
+      "
+
+  # ── Stage 4: Modeling (14–18, b, c) + evaluation (21, 25) ─────────────────
+  # Requires: hoc-may-thong-ke/data/tensors/ from stage tensors
+  # Runtime: ~60–120 min (LSTM/TCN training is CPU-bound)
+  model:
+    <<: *pipeline-base
+    command: >
+      bash -c "
+        python hoc-may-thong-ke/src/14_lgbm_baseline.py &&
+        python hoc-may-thong-ke/src/14b_lgbm_multiclass.py &&
+        python hoc-may-thong-ke/src/14c_lgbm_regression.py &&
+        python hoc-may-thong-ke/src/15_rf_baseline.py &&
+        python hoc-may-thong-ke/src/15b_rf_multiclass.py &&
+        python hoc-may-thong-ke/src/15c_rf_regression.py &&
+        python hoc-may-thong-ke/src/16_lstm_hybrid.py &&
+        python hoc-may-thong-ke/src/16b_lstm_multiclass.py &&
+        python hoc-may-thong-ke/src/16c_lstm_regression.py &&
+        python hoc-may-thong-ke/src/17_tcn_hybrid.py &&
+        python hoc-may-thong-ke/src/17b_tcn_multiclass.py &&
+        python hoc-may-thong-ke/src/17c_tcn_regression.py &&
+        python hoc-may-thong-ke/src/18_stacking_ensemble.py &&
+        python hoc-may-thong-ke/src/18b_stacking_multiclass.py &&
+        python hoc-may-thong-ke/src/18c_stacking_regression.py &&
+        python hoc-may-thong-ke/src/21_walkforward_eval.py &&
+        python hoc-may-thong-ke/src/25_forward_2026_eval.py
+      "
+
+  # ── Full pipeline: all stages + sanity checks + report ────────────────────
+  # Runtime: ~2–4 hours total
+  full:
+    <<: *pipeline-base
+    command: >
+      bash -c "
+        python dataset/run_pipeline.py &&
+        python hoc-may-thong-ke/src/13_tensor_packing.py &&
+        python hoc-may-thong-ke/src/13b_tensor_packing_mc.py &&
+        python hoc-may-thong-ke/src/13c_tensor_packing_reg.py &&
+        python hoc-may-thong-ke/src/14_lgbm_baseline.py &&
+        python hoc-may-thong-ke/src/14b_lgbm_multiclass.py &&
+        python hoc-may-thong-ke/src/14c_lgbm_regression.py &&
+        python hoc-may-thong-ke/src/15_rf_baseline.py &&
+        python hoc-may-thong-ke/src/15b_rf_multiclass.py &&
+        python hoc-may-thong-ke/src/15c_rf_regression.py &&
+        python hoc-may-thong-ke/src/16_lstm_hybrid.py &&
+        python hoc-may-thong-ke/src/16b_lstm_multiclass.py &&
+        python hoc-may-thong-ke/src/16c_lstm_regression.py &&
+        python hoc-may-thong-ke/src/17_tcn_hybrid.py &&
+        python hoc-may-thong-ke/src/17b_tcn_multiclass.py &&
+        python hoc-may-thong-ke/src/17c_tcn_regression.py &&
+        python hoc-may-thong-ke/src/18_stacking_ensemble.py &&
+        python hoc-may-thong-ke/src/18b_stacking_multiclass.py &&
+        python hoc-may-thong-ke/src/18c_stacking_regression.py &&
+        python hoc-may-thong-ke/src/21_walkforward_eval.py &&
+        python hoc-may-thong-ke/src/25_forward_2026_eval.py &&
+        python dataset/src/validation/00_sanity_checks.py &&
+        python hoc-may-thong-ke/src/20_pipeline_report.py
+      "

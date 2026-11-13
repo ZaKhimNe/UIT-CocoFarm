@@ -1,0 +1,13 @@
+dataset,experiment,test_auc_old,test_prauc_old,test_f1_old,test_auc_new,test_prauc_new,test_f1_new
+coffee_daily,A_synthetic,0.5182,0.356,0.5132,0.5045,0.35,0.5122
+coffee_daily,B_llm_only,0.4807,0.3412,0.5132,0.4899,0.3519,0.5122
+coffee_daily,C_hybrid,0.5076,0.3508,0.5132,0.4963,0.3477,0.5122
+coffee_weekly,A_synthetic,0.464,0.289,0.4821,0.455,0.2876,0.4771
+coffee_weekly,B_llm_only,0.4218,0.2904,0.4682,0.4499,0.2855,0.4756
+coffee_weekly,C_hybrid,0.4834,0.3264,0.4787,0.4463,0.2827,0.4706
+corn_daily,A_synthetic,0.473,0.1951,0.3244,0.4687,0.1945,0.3244
+corn_daily,B_llm_only,0.4734,0.1982,0.3244,0.4937,0.2055,0.3244
+corn_daily,C_hybrid,0.4833,0.2033,0.3244,0.477,0.1924,0.3244
+corn_weekly,A_synthetic,0.5567,0.3245,0.4029,0.4747,0.2487,0.4082
+corn_weekly,B_llm_only,0.5432,0.3149,0.4082,0.539,0.2917,0.3899
+corn_weekly,C_hybrid,0.5097,0.2733,0.4082,0.5097,0.2733,0.4082

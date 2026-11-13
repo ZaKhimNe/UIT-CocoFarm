@@ -1,0 +1,32 @@
+{
+  "sanity_summary": "SUMMARY: 64 PASSED, 0 FAILED, 12 WARN",
+  "protected": {
+    "DS108": {
+      "changed_files": []
+    },
+    "kaggle_dataset": {
+      "changed_files": []
+    }
+  },
+  "lag_configs": {
+    "coffee": {
+      "shift_features": [],
+      "train_rows": 815,
+      "train_start": "2004-06-21 00:00:00+00:00",
+      "train_end": "2020-01-27 00:00:00+00:00",
+      "unstable_lags": 3
+    },
+    "corn": {
+      "shift_features": [],
+      "train_rows": 815,
+      "train_start": "2004-06-21 00:00:00+00:00",
+      "train_end": "2020-01-27 00:00:00+00:00",
+      "unstable_lags": 19
+    }
+  },
+  "fresh_model_artifacts_verified": 172,
+  "actual_raw_prices_preserved": true,
+  "roll_functions_unchanged": true,
+  "weather_changed_files": [],
+  "generated": "2026-11-11T12:52:21.438777"
+}

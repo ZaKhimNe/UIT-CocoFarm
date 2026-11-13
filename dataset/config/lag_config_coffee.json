@@ -1,0 +1,31 @@
+{
+  "precipitation_sum": {
+    "significant_lags_weeks": [
+      31,
+      32
+    ],
+    "stable_lags": [],
+    "unstable_lags": [
+      31,
+      32
+    ],
+    "best_abs_r": 0.0838,
+    "action": {
+      "31": "rolling_corr",
+      "32": "rolling_corr"
+    }
+  },
+  "et0_fao_evapotranspiration": {
+    "significant_lags_weeks": [
+      31
+    ],
+    "stable_lags": [],
+    "unstable_lags": [
+      31
+    ],
+    "best_abs_r": 0.0807,
+    "action": {
+      "31": "rolling_corr"
+    }
+  }
+}

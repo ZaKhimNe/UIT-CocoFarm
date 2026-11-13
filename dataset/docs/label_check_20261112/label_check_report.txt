@@ -1,0 +1,100 @@
+
+===== CORN daily: 5947 phiên, 119 lần roll được đánh dấu (238 phiên is_roll_day)
+[1a] Lần roll mà khoảng trống qua đêm lớn nhất (±3 phiên) KHÔNG rơi vào ngày đánh dấu (>2% và gấp đôi): 0
+[1b] Phiên Close_rolladj biến động >7%: 14
+     2008-10-29 adj=+7.68% raw=+7.68% gần roll=False
+     2008-12-05 adj=-7.78% raw=-7.78% gần roll=False
+     2008-12-08 adj=+7.07% raw=+7.07% gần roll=False
+     2008-12-12 adj=+7.07% raw=+6.36% gần roll=True
+     2009-01-12 adj=-7.30% raw=-7.30% gần roll=False
+     2009-01-16 adj=+7.05% raw=+7.05% gần roll=False
+     2009-06-30 adj=-7.76% raw=-7.76% gần roll=False
+     2009-09-15 adj=+9.31% raw=+13.61% gần roll=True
+     2010-01-12 adj=-7.10% raw=-7.10% gần roll=False
+     2010-06-30 adj=+9.00% raw=+9.00% gần roll=False
+     2011-06-30 adj=-9.89% raw=-9.89% gần roll=False
+     2013-04-01 adj=-7.62% raw=-7.62% gần roll=False
+     2015-06-30 adj=+8.02% raw=+8.02% gần roll=False
+     2023-07-13 adj=+7.96% raw=+7.96% gần roll=True
+[1c] Khoảng trống qua đêm >5% không gần roll nào (có thể roll bị bỏ sót): 4
+      ('2003-12-24', -6.05, -3.28)
+      ('2007-01-16', 5.04, 1.64)
+      ('2010-10-11', 8.52, 5.21)
+      ('2011-04-01', 5.3, 6.17)
+[1d] Tháng có roll: {3: np.int64(48), 5: np.int64(48), 7: np.int64(48), 9: np.int64(48), 12: np.int64(46)}
+[4] Phiên Volume=0: 0.2%  | Volume < 10% trung vị 60 phiên: 14.3%
+[2] High<Low: 0 | Close ngoài [Low,High]: 603 | giá<=0: 0 | ngày trùng: 0 | phiên đứng giá (O=H=L=C): 24
+
+===== COFFEE daily: 5936 phiên, 119 lần roll được đánh dấu (238 phiên is_roll_day)
+[1a] Lần roll mà khoảng trống qua đêm lớn nhất (±3 phiên) KHÔNG rơi vào ngày đánh dấu (>2% và gấp đôi): 18
+     roll đánh dấu 2005-03-18 | gap lớn nhất ở 2005-03-23 -4.07% (ngày đánh dấu chỉ 1.41%)
+     roll đánh dấu 2007-12-17 | gap lớn nhất ở 2007-12-19 2.44% (ngày đánh dấu chỉ 0.19%)
+     roll đánh dấu 2011-03-21 | gap lớn nhất ở 2011-03-18 2.01% (ngày đánh dấu chỉ 0.54%)
+     roll đánh dấu 2014-03-19 | gap lớn nhất ở 2014-03-14 -2.22% (ngày đánh dấu chỉ 0.51%)
+     roll đánh dấu 2014-12-18 | gap lớn nhất ở 2014-12-17 -3.31% (ngày đánh dấu chỉ 0.82%)
+     roll đánh dấu 2015-03-19 | gap lớn nhất ở 2015-03-16 5.46% (ngày đánh dấu chỉ 2.14%)
+     roll đánh dấu 2015-12-18 | gap lớn nhất ở 2015-12-16 3.07% (ngày đánh dấu chỉ 0.55%)
+     roll đánh dấu 2017-03-21 | gap lớn nhất ở 2017-03-20 2.27% (ngày đánh dấu chỉ 0.66%)
+     roll đánh dấu 2019-07-19 | gap lớn nhất ở 2019-07-16 -4.32% (ngày đánh dấu chỉ 1.21%)
+     roll đánh dấu 2019-12-18 | gap lớn nhất ở 2019-12-16 4.94% (ngày đánh dấu chỉ 1.25%)
+     roll đánh dấu 2020-07-21 | gap lớn nhất ở 2020-07-17 4.07% (ngày đánh dấu chỉ 2.03%)
+     roll đánh dấu 2020-12-18 | gap lớn nhất ở 2020-12-16 2.36% (ngày đánh dấu chỉ 1.08%)
+     roll đánh dấu 2022-07-19 | gap lớn nhất ở 2022-07-18 6.19% (ngày đánh dấu chỉ 2.0%)
+     roll đánh dấu 2022-12-19 | gap lớn nhất ở 2022-12-16 -4.29% (ngày đánh dấu chỉ 0.27%)
+     roll đánh dấu 2024-03-18 | gap lớn nhất ở 2024-03-15 -4.44% (ngày đánh dấu chỉ 0.55%)
+     roll đánh dấu 2024-05-20 | gap lớn nhất ở 2024-05-17 4.31% (ngày đánh dấu chỉ 1.1%)
+     roll đánh dấu 2024-09-18 | gap lớn nhất ở 2024-09-13 3.87% (ngày đánh dấu chỉ 0.97%)
+     roll đánh dấu 2025-09-18 | gap lớn nhất ở 2025-09-17 -7.98% (ngày đánh dấu chỉ 1.05%)
+[1b] Phiên Close_rolladj biến động >7%: 27
+     2004-05-28 adj=+7.00% raw=+7.00% gần roll=False
+     2004-11-15 adj=+13.85% raw=+13.85% gần roll=False
+     2005-08-15 adj=-8.34% raw=-8.34% gần roll=False
+     2008-03-17 adj=-10.50% raw=-10.50% gần roll=True
+     2009-01-06 adj=+7.80% raw=+7.80% gần roll=False
+     2010-08-24 adj=-8.07% raw=-8.07% gần roll=False
+     2014-02-03 adj=+8.59% raw=+8.59% gần roll=False
+     2014-02-18 adj=+9.11% raw=+9.11% gần roll=False
+     2014-02-19 adj=+12.51% raw=+12.51% gần roll=False
+     2014-03-03 adj=+7.12% raw=+7.12% gần roll=False
+     2014-03-05 adj=+8.37% raw=+8.37% gần roll=False
+     2014-04-17 adj=+8.20% raw=+8.20% gần roll=False
+     2014-04-22 adj=+7.68% raw=+7.68% gần roll=False
+     2014-05-15 adj=+7.41% raw=+7.41% gần roll=True
+     2020-03-27 adj=-7.06% raw=-7.06% gần roll=False
+     2020-09-14 adj=-7.35% raw=-7.35% gần roll=False
+     2021-07-22 adj=+10.03% raw=+10.03% gần roll=True
+     2021-07-26 adj=+9.95% raw=+9.95% gần roll=True
+     2021-07-30 adj=-8.63% raw=-8.63% gần roll=False
+     2022-05-11 adj=+7.89% raw=+7.89% gần roll=False
+     2022-07-18 adj=+7.56% raw=+7.56% gần roll=True
+     2023-11-30 adj=+7.08% raw=+7.08% gần roll=False
+     2025-09-17 adj=-7.98% raw=-7.98% gần roll=True
+     2025-12-17 adj=-7.22% raw=-7.22% gần roll=True
+     2026-07-06 adj=+15.30% raw=+15.30% gần roll=False
+     2026-07-07 adj=-8.89% raw=-8.89% gần roll=False
+     2026-07-09 adj=+10.08% raw=+10.08% gần roll=False
+[1c] Khoảng trống qua đêm >5% không gần roll nào (có thể roll bị bỏ sót): 13
+      ('2005-09-28', 5.36, 5.36)
+      ('2012-09-10', 6.64, 6.58)
+      ('2020-06-29', 5.02, 3.14)
+      ('2022-05-11', 7.89, 7.89)
+      ('2024-04-30', -7.69, -5.52)
+      ('2024-07-09', 6.69, 6.69)
+      ('2024-12-06', 5.3, 5.3)
+      ('2025-04-10', 5.38, 0.34)
+      ('2025-07-14', 5.93, 5.93)
+      ('2026-06-30', 7.18, 6.9)
+      ('2026-07-06', 5.77, 15.3)
+      ('2026-07-07', -8.89, -8.89)
+      ('2026-07-09', 10.08, 10.08)
+[1d] Tháng có roll: {3: np.int64(48), 5: np.int64(48), 7: np.int64(48), 9: np.int64(48), 12: np.int64(46)}
+[4] Phiên Volume=0: 3.5%  | Volume < 10% trung vị 60 phiên: 35.3%
+[2] High<Low: 0 | Close ngoài [Low,High]: 709 | giá<=0: 0 | ngày trùng: 0 | phiên đứng giá (O=H=L=C): 338
+
+===== CĂN THỜI GIAN NHÃN
+[3] coffee_daily: return_future khớp Close_rolladj.shift(-7) sai lệch tối đa=3.12e-16; nhãn lệch 0/5641; khoảng lịch t→t+7: 9–14 ngày (trung vị 10); thứ trong tuần của Date: [0, 1, 2, 3, 4]
+[3] corn_daily: return_future khớp Close_rolladj.shift(-7) sai lệch tối đa=5.38e-16; nhãn lệch 0/5648; khoảng lịch t→t+7: 9–14 ngày (trung vị 10); thứ trong tuần của Date: [0, 1, 2, 3, 4]
+[3] coffee_weekly: return_future khớp Close_rolladj.shift(-1) sai lệch tối đa=2.36e-16; nhãn lệch 0/1166; khoảng lịch t→t+1: 7–7 ngày (trung vị 7); thứ trong tuần của Date: [0]
+[3] corn_weekly: return_future khớp Close_rolladj.shift(-1) sai lệch tối đa=5.34e-16; nhãn lệch 0/1166; khoảng lịch t→t+1: 7–7 ngày (trung vị 7); thứ trong tuần của Date: [0]
+[4] coffee_daily: nhãn có ngày đầu hoặc ngày cuối là phiên thanh khoản rất thấp: 49.9%
+[4] corn_daily: nhãn có ngày đầu hoặc ngày cuối là phiên thanh khoản rất thấp: 26.8%

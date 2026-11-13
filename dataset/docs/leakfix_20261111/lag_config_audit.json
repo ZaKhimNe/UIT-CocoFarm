@@ -1,0 +1,16 @@
+{
+  "coffee": {
+    "shift_features": [],
+    "train_rows": 815,
+    "train_start": "2004-06-21 00:00:00+00:00",
+    "train_end": "2020-01-27 00:00:00+00:00",
+    "unstable_lags": 3
+  },
+  "corn": {
+    "shift_features": [],
+    "train_rows": 815,
+    "train_start": "2004-06-21 00:00:00+00:00",
+    "train_end": "2020-01-27 00:00:00+00:00",
+    "unstable_lags": 19
+  }
+}

@@ -1,0 +1,5 @@
+dataset,Date,target_binary_old,target_binary_new
+coffee_daily,2004-11-15 00:00:00+00:00,1.0,0.0
+coffee_daily,2026-07-06 00:00:00+00:00,1.0,0.0
+coffee_weekly,2004-11-15 00:00:00+00:00,1.0,0.0
+coffee_weekly,2026-07-06 00:00:00+00:00,1.0,0.0

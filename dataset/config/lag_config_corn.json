@@ -1,0 +1,93 @@
+{
+  "temperature_2m_max": {
+    "significant_lags_weeks": [
+      1,
+      2,
+      3,
+      20,
+      21,
+      22,
+      24,
+      26,
+      46,
+      52
+    ],
+    "stable_lags": [],
+    "unstable_lags": [
+      1,
+      2,
+      3,
+      20,
+      21,
+      22,
+      24,
+      26
+    ],
+    "best_abs_r": 0.085,
+    "action": {
+      "1": "rolling_corr",
+      "2": "rolling_corr",
+      "3": "rolling_corr",
+      "20": "rolling_corr",
+      "21": "rolling_corr",
+      "22": "rolling_corr",
+      "24": "rolling_corr",
+      "26": "rolling_corr"
+    }
+  },
+  "precipitation_sum": {
+    "significant_lags_weeks": [
+      13,
+      35
+    ],
+    "stable_lags": [],
+    "unstable_lags": [
+      13,
+      35
+    ],
+    "best_abs_r": 0.1067,
+    "action": {
+      "13": "rolling_corr",
+      "35": "rolling_corr"
+    }
+  },
+  "et0_fao_evapotranspiration": {
+    "significant_lags_weeks": [
+      1,
+      2,
+      3,
+      20,
+      21,
+      24,
+      28,
+      29,
+      30,
+      51,
+      52
+    ],
+    "stable_lags": [],
+    "unstable_lags": [
+      1,
+      2,
+      3,
+      20,
+      21,
+      24,
+      28,
+      29,
+      30
+    ],
+    "best_abs_r": 0.0848,
+    "action": {
+      "1": "rolling_corr",
+      "2": "rolling_corr",
+      "3": "rolling_corr",
+      "20": "rolling_corr",
+      "21": "rolling_corr",
+      "24": "rolling_corr",
+      "28": "rolling_corr",
+      "29": "rolling_corr",
+      "30": "rolling_corr"
+    }
+  }
+}

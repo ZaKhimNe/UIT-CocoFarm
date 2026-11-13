@@ -1,0 +1,10 @@
+{
+  "_comment": "Vùng sắp đáo hạn (src/expiry_policy.py): N phiên trước LTD + LTD + phiên ngay sau LTD. expected_eval_rows: số dòng val/test còn lại sau khi bỏ eval_exclude, 00_sanity_checks.py so khớp (test lấy từ exports/label_check_20261112/expiry_filter_scan.csv).",
+  "near_expiry_sessions": {"coffee": 20, "corn": 10},
+  "expected_eval_rows": {
+    "coffee_daily":  {"test": 474},
+    "corn_daily":    {"test": 695},
+    "coffee_weekly": {"test": 109},
+    "corn_weekly":   {"test": 154}
+  }
+}

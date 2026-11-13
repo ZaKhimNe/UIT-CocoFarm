@@ -1,0 +1,5 @@
+dataset,rows_old,rows_new,columns_old,columns_new,start_old,end_old,start_new,end_new,nan_cells,inf_cells,dates_only_old,dates_only_new,common_dates,labels_changed,labels_changed_pct
+coffee_daily,5648,5648,156,157,2004-04-30,2026-10-21,2004-04-30,2026-10-21,0,0,0,0,5648,2,0.03541076487252125
+coffee_weekly,1167,1167,139,140,2004-06-21,2026-10-26,2004-06-21,2026-10-26,0,0,0,0,1167,2,0.1713796058269066
+corn_daily,5655,5655,160,161,2004-04-30,2026-10-21,2004-04-30,2026-10-21,0,0,0,0,5655,0,0.0
+corn_weekly,1167,1167,143,144,2004-06-21,2026-10-26,2004-06-21,2026-10-26,0,0,0,0,1167,0,0.0

@@ -1,0 +1,32 @@
+# Data, tensors and model outputs are not stored in Git — the dataset is published on Kaggle
+dataset/data/
+dataset/release/*.csv
+hoc-may-thong-ke/data/
+hoc-may-thong-ke/models/
+archive/
+exports/
+logs/
+trash/
+
+# Secrets and local environment
+.env
+*.env
+*.env.local
+venv/
+.venv/
+env/
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+.cache.sqlite
+
+# IDE / OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
