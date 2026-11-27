@@ -8,7 +8,7 @@ This repository contains the code that builds the dataset, the validation checks
 
 ## Data
 
-**Kaggle:** _link will be added after upload_
+**Kaggle:** https://www.kaggle.com/datasets/zakhim/coffee-and-corn-futures-multi-source-dataset
 
 The dataset consists of four integrated tables, one row per trading session (daily) or per week ending Monday (weekly):
 
