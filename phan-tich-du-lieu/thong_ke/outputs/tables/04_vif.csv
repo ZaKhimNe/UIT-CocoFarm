@@ -1,0 +1,44 @@
+mat_hang,bien,VIF
+Cà phê,ret_2w,1.4069
+Cà phê,ret_3m,3.2495
+Cà phê,px_z_1y,3.9294
+Cà phê,volatility_20d,1.3056
+Cà phê,volume_ratio,1.0693
+Cà phê,precip_anom_30d,1.7879
+Cà phê,water_balance_anom_90d,1.5959
+Cà phê,temp_max_anom_7d,1.6372
+Cà phê,frost_risk_days_30d,1.1287
+Cà phê,heat_days_30d,2.6348
+Cà phê,usd_log_return_lag_1w,1.0365
+Cà phê,usd_z_1y,1.428
+Cà phê,inf_CPI_YoY_pct,1.3798
+Cà phê,vix_z_1y,1.1582
+Cà phê,cot_nc_net_z_1y,2.7908
+Cà phê,cot_nc_net_chg_4w,1.4663
+Cà phê,enso_oni,1.3253
+Cà phê,xa_dxy_ret_21d,1.1919
+Cà phê,xa_oil_ret_21d,1.216
+Cà phê,Ra hoa (T9–T11),2.4465
+Cà phê,Thu hoạch (T5–T8),1.3506
+Ngô,ret_2w,1.3925
+Ngô,ret_3m,3.5378
+Ngô,px_z_1y,3.9548
+Ngô,volatility_20d,1.6256
+Ngô,volume_ratio,1.1669
+Ngô,precip_anom_30d,1.4913
+Ngô,water_balance_anom_90d,1.6952
+Ngô,temp_max_anom_7d,1.0889
+Ngô,frost_risk_days_30d,2.2413
+Ngô,heat_days_30d,2.246
+Ngô,usd_log_return_lag_1w,1.0435
+Ngô,usd_z_1y,1.4265
+Ngô,inf_CPI_YoY_pct,1.5827
+Ngô,vix_z_1y,1.1857
+Ngô,cot_nc_net_z_1y,2.1769
+Ngô,cot_nc_net_chg_4w,1.4391
+Ngô,enso_oni,1.4131
+Ngô,xa_dxy_ret_21d,1.1653
+Ngô,xa_oil_ret_21d,1.248
+Ngô,Gieo trồng (T4–T5),1.3257
+Ngô,Thụ phấn (T7),1.6583
+Ngô,Thu hoạch (T9–T11),1.5394

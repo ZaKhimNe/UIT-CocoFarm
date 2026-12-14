@@ -1,0 +1,77 @@
+mat_hang,Y,bien,he_so_FE_thang,q_BH_FE_thang,he_so_bien_gia_mua_vu,q_BH_bien_gia_mua_vu,ket_luan
+Cà phê,r_pct,ret_2w,0.0111,0.9569,0.0485,0.981,Không ý nghĩa
+Cà phê,r_pct,ret_3m,-0.0117,0.9569,-0.0166,0.981,Không ý nghĩa
+Cà phê,r_pct,px_z_1y,-0.029,0.9569,-0.0536,0.981,Không ý nghĩa
+Cà phê,r_pct,volatility_20d,-0.0322,0.9569,-0.0331,0.981,Không ý nghĩa
+Cà phê,r_pct,volume_ratio,0.0758,0.9569,0.199,0.5111,Không ý nghĩa
+Cà phê,r_pct,precip_anom_30d,0.245,0.615,0.2405,0.5111,Không ý nghĩa
+Cà phê,r_pct,water_balance_anom_90d,-0.1575,0.7125,-0.1386,0.6826,Không ý nghĩa
+Cà phê,r_pct,temp_max_anom_7d,0.5008,0.0265,0.4513,0.0919,Chỉ có ý nghĩa với FE tháng
+Cà phê,r_pct,frost_risk_days_30d,0.071,0.615,0.0721,0.5111,Không ý nghĩa
+Cà phê,r_pct,heat_days_30d,-0.511,0.0536,-0.3946,0.1819,Không ý nghĩa
+Cà phê,r_pct,usd_log_return_lag_1w,0.1289,0.7125,0.1098,0.8028,Không ý nghĩa
+Cà phê,r_pct,usd_z_1y,-0.0693,0.9569,-0.0693,0.9422,Không ý nghĩa
+Cà phê,r_pct,inf_CPI_YoY_pct,-0.083,0.8526,-0.0756,0.8397,Không ý nghĩa
+Cà phê,r_pct,vix_z_1y,-0.0291,0.9569,-0.0567,0.9422,Không ý nghĩa
+Cà phê,r_pct,cot_nc_net_z_1y,0.2568,0.7125,0.2749,0.6705,Không ý nghĩa
+Cà phê,r_pct,cot_nc_net_chg_4w,-0.343,0.1473,-0.3294,0.1819,Không ý nghĩa
+Cà phê,r_pct,enso_oni,-0.0509,0.9569,-0.0628,0.9422,Không ý nghĩa
+Cà phê,r_pct,xa_dxy_ret_21d,0.0159,0.9569,0.0172,0.981,Không ý nghĩa
+Cà phê,r_pct,xa_oil_ret_21d,-0.2323,0.3211,-0.2607,0.1819,Không ý nghĩa
+Cà phê,absr_pct,ret_2w,0.3084,0.0259,0.287,0.065,Chỉ có ý nghĩa với FE tháng
+Cà phê,absr_pct,ret_3m,-0.0409,0.9171,-0.0222,0.9008,Không ý nghĩa
+Cà phê,absr_pct,px_z_1y,0.3428,0.3661,0.3425,0.3219,Không ý nghĩa
+Cà phê,absr_pct,volatility_20d,0.1377,0.6584,0.1169,0.4659,Không ý nghĩa
+Cà phê,absr_pct,volume_ratio,0.0071,0.9478,0.0939,0.4659,Không ý nghĩa
+Cà phê,absr_pct,precip_anom_30d,0.0863,0.7326,0.0837,0.6813,Không ý nghĩa
+Cà phê,absr_pct,water_balance_anom_90d,-0.0127,0.9478,-0.0258,0.9008,Không ý nghĩa
+Cà phê,absr_pct,temp_max_anom_7d,0.0741,0.7326,0.1003,0.4659,Không ý nghĩa
+Cà phê,absr_pct,frost_risk_days_30d,0.0491,0.7326,0.0505,0.603,Không ý nghĩa
+Cà phê,absr_pct,heat_days_30d,-0.1038,0.6671,-0.184,0.3651,Không ý nghĩa
+Cà phê,absr_pct,usd_log_return_lag_1w,0.0433,0.8113,0.0423,0.7376,Không ý nghĩa
+Cà phê,absr_pct,usd_z_1y,0.2277,0.1948,0.2076,0.2408,Không ý nghĩa
+Cà phê,absr_pct,inf_CPI_YoY_pct,-0.0107,0.9478,-0.0084,0.9008,Không ý nghĩa
+Cà phê,absr_pct,vix_z_1y,0.1109,0.6584,0.1521,0.3651,Không ý nghĩa
+Cà phê,absr_pct,cot_nc_net_z_1y,-0.1705,0.6584,-0.1808,0.4659,Không ý nghĩa
+Cà phê,absr_pct,cot_nc_net_chg_4w,0.1032,0.6584,0.0943,0.4659,Không ý nghĩa
+Cà phê,absr_pct,enso_oni,0.0838,0.6671,0.1107,0.4541,Không ý nghĩa
+Cà phê,absr_pct,xa_dxy_ret_21d,-0.1507,0.4826,-0.1412,0.3651,Không ý nghĩa
+Cà phê,absr_pct,xa_oil_ret_21d,-0.032,0.9171,0.0118,0.9008,Không ý nghĩa
+Ngô,r_pct,ret_2w,-0.0535,0.8371,-0.0027,0.9867,Không ý nghĩa
+Ngô,r_pct,ret_3m,0.2206,0.8371,0.1816,0.7667,Không ý nghĩa
+Ngô,r_pct,px_z_1y,-0.2059,0.8371,-0.2433,0.7667,Không ý nghĩa
+Ngô,r_pct,volatility_20d,0.0453,0.8371,0.0808,0.7667,Không ý nghĩa
+Ngô,r_pct,volume_ratio,0.237,0.8371,0.1509,0.7667,Không ý nghĩa
+Ngô,r_pct,precip_anom_30d,0.1088,0.8371,0.1012,0.7667,Không ý nghĩa
+Ngô,r_pct,water_balance_anom_90d,0.0191,0.8934,0.0364,0.8624,Không ý nghĩa
+Ngô,r_pct,temp_max_anom_7d,-0.0522,0.8371,-0.0564,0.7667,Không ý nghĩa
+Ngô,r_pct,frost_risk_days_30d,0.1558,0.8371,0.2466,0.7667,Không ý nghĩa
+Ngô,r_pct,heat_days_30d,0.0717,0.8371,0.1242,0.7667,Không ý nghĩa
+Ngô,r_pct,usd_log_return_lag_1w,0.0364,0.8371,0.0531,0.8495,Không ý nghĩa
+Ngô,r_pct,usd_z_1y,-0.1364,0.8371,-0.1243,0.7667,Không ý nghĩa
+Ngô,r_pct,inf_CPI_YoY_pct,-0.1121,0.8371,-0.0938,0.7667,Không ý nghĩa
+Ngô,r_pct,vix_z_1y,-0.0876,0.8371,-0.0862,0.7667,Không ý nghĩa
+Ngô,r_pct,cot_nc_net_z_1y,-0.1538,0.8371,-0.1223,0.7667,Không ý nghĩa
+Ngô,r_pct,cot_nc_net_chg_4w,0.0705,0.8371,0.0663,0.7667,Không ý nghĩa
+Ngô,r_pct,enso_oni,-0.423,0.0061,-0.4159,0.0075,Bền với FE tháng
+Ngô,r_pct,xa_dxy_ret_21d,0.0643,0.8371,0.0358,0.8495,Không ý nghĩa
+Ngô,r_pct,xa_oil_ret_21d,-0.0895,0.8371,-0.0994,0.7667,Không ý nghĩa
+Ngô,absr_pct,ret_2w,-0.1537,0.3278,-0.194,0.1622,Không ý nghĩa
+Ngô,absr_pct,ret_3m,-0.3508,0.0401,-0.3144,0.0634,Chỉ có ý nghĩa với FE tháng
+Ngô,absr_pct,px_z_1y,0.6431,0.0,0.67,0.0,Bền với FE tháng
+Ngô,absr_pct,volatility_20d,0.3511,0.004,0.3444,0.0022,Bền với FE tháng
+Ngô,absr_pct,volume_ratio,0.0053,0.9608,0.0146,0.8991,Không ý nghĩa
+Ngô,absr_pct,precip_anom_30d,-0.0346,0.9176,-0.0339,0.8257,Không ý nghĩa
+Ngô,absr_pct,water_balance_anom_90d,0.0906,0.5646,0.0681,0.7305,Không ý nghĩa
+Ngô,absr_pct,temp_max_anom_7d,0.0041,0.9608,0.0253,0.8431,Không ý nghĩa
+Ngô,absr_pct,frost_risk_days_30d,-0.6775,0.0315,-0.5951,0.0,Bền với FE tháng
+Ngô,absr_pct,heat_days_30d,-0.189,0.1948,-0.2761,0.0098,Mất khi dùng FE tháng
+Ngô,absr_pct,usd_log_return_lag_1w,0.0108,0.9608,0.0015,0.9861,Không ý nghĩa
+Ngô,absr_pct,usd_z_1y,-0.0557,0.6822,-0.0513,0.7495,Không ý nghĩa
+Ngô,absr_pct,inf_CPI_YoY_pct,-0.1742,0.0062,-0.1804,0.0039,Bền với FE tháng
+Ngô,absr_pct,vix_z_1y,0.0203,0.9345,0.0156,0.8991,Không ý nghĩa
+Ngô,absr_pct,cot_nc_net_z_1y,-0.1231,0.2827,-0.1471,0.1622,Không ý nghĩa
+Ngô,absr_pct,cot_nc_net_chg_4w,0.1585,0.0401,0.1615,0.0334,Bền với FE tháng
+Ngô,absr_pct,enso_oni,-0.1626,0.0689,-0.1615,0.0634,Không ý nghĩa
+Ngô,absr_pct,xa_dxy_ret_21d,0.0259,0.9219,0.0438,0.7521,Không ý nghĩa
+Ngô,absr_pct,xa_oil_ret_21d,-0.2043,0.0062,-0.1948,0.0063,Bền với FE tháng

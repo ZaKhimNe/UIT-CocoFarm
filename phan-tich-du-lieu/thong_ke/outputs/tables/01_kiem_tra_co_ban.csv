@@ -1,0 +1,5 @@
+dataset,rows,rows_README,cols,cols_README,features_policy,features_README,start,start_README,end,end_README,NaN,inf,dup_rows,dup_dates,date_monotonic,max_gap_days,non_numeric_cols,khop_README
+coffee_daily,5648,5648,159,159,117,117,2004-04-30,2004-04-30,2026-10-21,2026-10-21,0,0,0,0,True,5,"Date, eval_exclude",True
+coffee_weekly,1167,1167,142,142,101,101,2004-06-21,2004-06-21,2026-10-26,2026-10-26,0,0,0,0,True,7,"Date, eval_exclude",True
+corn_daily,5655,5655,163,163,121,121,2004-04-30,2004-04-30,2026-10-21,2026-10-21,0,0,0,0,True,5,"Date, eval_exclude",True
+corn_weekly,1167,1167,146,146,105,105,2004-06-21,2004-06-21,2026-10-26,2026-10-26,0,0,0,0,True,7,"Date, eval_exclude",True

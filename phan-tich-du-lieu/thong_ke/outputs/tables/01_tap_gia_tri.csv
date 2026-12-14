@@ -1,0 +1,20 @@
+bien,mo_ta,nhom_bien,min_coffee,max_coffee,n_coffee,min_corn,max_corn,n_corn
+ret_2w,Lợi suất 2 tuần qua (log),Thị trường,-0.2083,0.3197,1167,-0.2755,0.2126,1167
+ret_3m,Lợi suất 3 tháng qua (log),Thị trường,-0.4064,0.6376,1167,-0.575,0.4437,1167
+px_z_1y,Z-score giá trong 1 năm,Thị trường,-3.3746,3.972,1167,-3.6767,4.0568,1167
+volatility_20d,Biến động 20 phiên qua (năm hóa),Thị trường,0.1336,0.8159,1167,0.0735,0.6655,1167
+volume_ratio,Khối lượng / TB 20 kỳ,Thị trường,0.0001,3.4772,1167,0.0024,6.5343,1167
+precip_anom_30d,Dị thường mưa 30 ngày (mm),Thời tiết,-165.216,159.2147,1167,-86.0033,101.2276,1167
+water_balance_anom_90d,Dị thường cân bằng nước 90 ngày (mm),Thời tiết,-307.3866,277.9653,1167,-302.5733,199.1729,1167
+temp_max_anom_7d,Dị thường nhiệt độ max 7 ngày (°C),Thời tiết,-4.3151,6.9751,1167,-13.812,11.7727,1167
+frost_risk_days_30d,Số ngày Tmin ≤ 6°C / 30 ngày,Thời tiết,0.0,1.2,1167,0.0,30.0,1167
+heat_days_30d,Số ngày Tmax ≥ 32°C / 30 ngày,Thời tiết,0.0,17.2,1167,0.0,20.0,1167
+usd_log_return_lag_1w,Lợi suất USD/BRL tuần trước,Vĩ mô,-0.0638,0.0524,1167,-0.0638,0.0524,1167
+usd_z_1y,Z-score USD/BRL 1 năm,Vĩ mô,-7.0724,4.262,1167,-7.0724,4.262,1167
+inf_CPI_YoY_pct,Lạm phát CPI Mỹ YoY (%),Vĩ mô,-2.0972,9.0598,1167,-2.0972,9.0598,1167
+vix_z_1y,Z-score VIX 1 năm,Vĩ mô,-1.9134,6.7149,1167,-1.9134,6.7149,1167
+cot_nc_net_z_1y,Z-score vị thế ròng quỹ đầu cơ (COT),Vị thế,-3.8353,3.618,1167,-3.2588,2.9974,1167
+cot_nc_net_chg_4w,Thay đổi vị thế ròng 4 tuần,Vị thế,-0.2547,0.2926,1167,-0.1888,0.2659,1167
+enso_oni,Chỉ số ENSO ONI (°C),Khí hậu,-1.76,2.59,1167,-1.76,2.59,1167
+xa_dxy_ret_21d,Lợi suất chỉ số USD 21 ngày,Liên thị trường,-0.0713,0.1158,1167,-0.0713,0.1158,1167
+xa_oil_ret_21d,Lợi suất dầu 21 ngày,Liên thị trường,-0.7877,0.5711,1167,-0.7877,0.5711,1167

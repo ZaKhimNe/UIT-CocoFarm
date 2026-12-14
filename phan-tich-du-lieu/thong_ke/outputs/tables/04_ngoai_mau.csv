@@ -1,0 +1,5 @@
+mat_hang,Y,n_train,n_test,test_tu,R2_trong_mau_train,R2_ngoai_mau,tuong_quan_du_bao_thuc_te
+Cà phê,r_pct,816,351,2020-02-10,0.0275,-0.0678,0.0051
+Cà phê,absr_pct,816,351,2020-02-10,0.0635,-0.0186,0.0152
+Ngô,r_pct,816,351,2020-02-10,0.036,-0.1173,-0.0005
+Ngô,absr_pct,816,351,2020-02-10,0.1498,0.0439,0.1945

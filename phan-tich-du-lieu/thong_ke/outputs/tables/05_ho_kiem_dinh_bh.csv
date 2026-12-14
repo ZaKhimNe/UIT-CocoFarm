@@ -1,0 +1,15 @@
+bai,mat_hang,Y,hang_muc,p_HAC,q_BH,ket_luan_thong_ke
+A1,Cà phê,r,Nhân tố chính,0.9381,0.9381,Không đủ bằng chứng bác bỏ H0
+A1,Cà phê,|r|,Nhân tố chính,0.1316,0.2235,Không đủ bằng chứng bác bỏ H0
+A2,Cà phê,r,Nhân tố chính,0.6172,0.6647,Không đủ bằng chứng bác bỏ H0
+A2,Cà phê,|r|,Nhân tố chính,0.0149,0.0694,Không đủ bằng chứng bác bỏ H0
+A1,Ngô,r,Nhân tố chính,0.1167,0.2235,Không đủ bằng chứng bác bỏ H0
+A1,Ngô,|r|,Nhân tố chính,0.0519,0.1454,Không đủ bằng chứng bác bỏ H0
+A2,Ngô,r,Nhân tố chính,0.0011,0.0079,"Bác bỏ H0 (q < 0,05)"
+A2,Ngô,|r|,Nhân tố chính,0.145,0.2235,Không đủ bằng chứng bác bỏ H0
+A3,Cà phê,|r|,Mùa vụ,0.5086,0.5933,Không đủ bằng chứng bác bỏ H0
+A3,Cà phê,|r|,Chế độ biến động,0.1596,0.2235,Không đủ bằng chứng bác bỏ H0
+A3,Cà phê,|r|,Tương tác,0.1761,0.2242,Không đủ bằng chứng bác bỏ H0
+A3,Ngô,|r|,Mùa vụ,0.0857,0.2,Không đủ bằng chứng bác bỏ H0
+A3,Ngô,|r|,Chế độ biến động,0.0,0.0007,"Bác bỏ H0 (q < 0,05)"
+A3,Ngô,|r|,Tương tác,0.0294,0.1028,Không đủ bằng chứng bác bỏ H0

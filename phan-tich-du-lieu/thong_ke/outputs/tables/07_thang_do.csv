@@ -1,0 +1,9 @@
+mat_hang,mo_hinh,MAE,RMSE,R2_ngoai_mau
+Cà phê,Đường trung bình,2.4228,3.4697,0.0
+Cà phê,Naive,3.3531,4.6039,-0.7606
+Cà phê,Hồi quy tuyến tính,2.5152,3.5018,-0.0186
+Cà phê,LSTM,2.5686,3.5715,-0.0595
+Ngô,Đường trung bình,1.7706,2.2453,0.0
+Ngô,Naive,1.9893,2.8107,-0.567
+Ngô,Hồi quy tuyến tính,1.6737,2.1955,0.0439
+Ngô,LSTM,1.7873,2.3211,-0.0687

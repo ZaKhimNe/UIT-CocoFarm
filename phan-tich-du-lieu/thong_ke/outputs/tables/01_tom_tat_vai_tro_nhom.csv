@@ -1,0 +1,14 @@
+vai_tro,nhom,coffee_daily,coffee_weekly,corn_daily,corn_weekly
+Biến giải thích (có tại t),Khí hậu (ENSO),2,2,2,2
+Biến giải thích (có tại t),Liên thị trường,10,10,11,11
+Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,11,11,13,13
+Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),33,32,33,32
+Biến giải thích (có tại t),Thời tiết,38,23,39,24
+Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,16,16,16,16
+Biến giải thích (có tại t),Vị thế (CFTC COT),7,7,7,7
+Chẩn đoán dữ liệu,Thị trường (giá/khối lượng/chỉ báo),1,1,1,1
+Chỉ dùng lọc mẫu đánh giá (nhìn tương lai),Mục tiêu/đánh giá,1,1,1,1
+Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,9,9,9,9
+Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),23,22,23,22
+Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,7,7,7,7
+Thời gian,Thời gian,1,1,1,1

@@ -1,0 +1,15 @@
+Hạng mục,Trạng thái,Bằng chứng,Vấn đề / rủi ro,Mức độ,Đề xuất / hành động
+Dữ liệu trong repository,Không có CSV,README.md: 'The data itself is not stored here'; .gitignore: dataset/data/,Không tái lập được nếu thiếu Kaggle,Major,Ghi rõ nguồn Kaggle + SHA-256 (outputs/version_info.json)
+"Khớp README (dòng, cột, số biến, ngày)",Đạt,tables/01_kiem_tra_co_ban.csv,—,—,—
+NaN / inf / trùng lặp / thứ tự ngày,Đạt,tables/01_kiem_tra_co_ban.csv,—,—,—
+Công thức return_future & target_binary,Đạt,tables/01_kiem_chung_bien_muc_tieu.csv,"Ngưỡng khác nhau (ngô weekly 1,5%)",Minor,Không so sánh tỷ lệ nhãn giữa file khác ngưỡng; dùng r liên tục
+Lợi suất daily chồng lấn,"Có (ACF bậc 1 ≈ 0,85)",tables/01_tu_tuong_quan_bien_ket_qua.csv; H01,p-value cổ điển bị thổi phồng,Critical (nếu bỏ qua),Weekly làm mẫu chính; daily dùng HAC lag ≥ 2h
+Biến động tụ cụm (|r|),Có,tables/01_tu_tuong_quan_bien_ket_qua.csv,Vi phạm giả định độc lập của ANOVA trên |r|,Major,HAC + block bootstrap
+eval_exclude theo tháng,"Lệch mạnh (T1, T10 = 0%)",tables/01_eval_exclude_theo_thang.csv; H02,Lọc theo eval_exclude làm lệch so sánh mùa vụ,Major,Mẫu đầy đủ là chính; mẫu đã lọc là độ nhạy
+Biến vĩ mô trên daily,Cập nhật tuần/tháng (forward-fill),tables/01_tan_suat_cap_nhat_bien.csv,Daily không thêm thông tin; tương quan giả do lặp giá trị,Minor,Phân tích vĩ mô trên weekly
+Đuôi dày / ngoại lai lợi suất,Có,tables/01_phan_phoi_loi_suat.csv,Trung bình và Pearson nhạy với cực trị,Minor,Báo cáo song song median/Spearman/Kruskal; không xóa ngoại lai
+"Close ngoài [Low, High]",coffee_daily: 709 phiên; corn_daily: 417 phiên,tables/01_gia_tri_bat_thuong.csv; dataset/docs/label_check_20261112/label_check_report.txt [2],Lỗi dữ liệu Yahoo ở High/Low; ảnh hưởng hl_range_*,Minor,Không dùng hl_range_* trong phân tích chính
+Khử roll cà phê,18/119 lần roll lệch ngày,label_check_report.txt [1a],Bước nhảy roll còn sót trong r quanh ngày roll,Minor,Độ nhạy: loại các tuần có is_roll_day
+Tính point-in-time,Một phần,"09b_extra_preprocessing.py dòng 75–117 (COT, ENSO, liên thị trường theo ngày khả dụng); DS108_LEAKFIX_COMPARISON_20261111.md dòng 143–149","Thời tiết là reanalysis (ERA5, có hiệu chỉnh hồi tố); chưa có timestamp trong phiên",Minor,"Ghi trong phần hạn chế; diễn giải là liên hệ thống kê, không phải khả năng dự báo thời gian thực"
+Thời tiết là trung bình 5 vùng,Có,11_data_integration.py dòng 395–396 (groupby(level=0).mean()),Làm loãng cú sốc cục bộ,Minor,Ghi trong hạn chế
+Notebook phan-tich-du-lieu/ có sẵn,Chỉ 1 ô đọc dữ liệu / notebook,01_hieu_du_lieu.ipynb … 04_phan_tich.ipynb,Chưa có phân tích,Major,Xây mới trong phan-tich-du-lieu/thong_ke/ (không sửa notebook gốc)

@@ -1,0 +1,48 @@
+mat_hang,cach_gom,nhom,n,ty_le
+Cà phê,season,Ngoài vụ (T12–T4),456,0.3907
+Cà phê,season,Ra hoa (T9–T11),294,0.2519
+Cà phê,season,Thu hoạch (T5–T8),417,0.3573
+Cà phê,vol_regime,Thấp,372,0.3188
+Cà phê,vol_regime,Trung bình,352,0.3016
+Cà phê,vol_regime,Cao,392,0.3359
+Cà phê,vol_regime,nan,51,0.0437
+Cà phê,vol_regime_fixed,Thấp,301,0.2579
+Cà phê,vol_regime_fixed,Trung bình,386,0.3308
+Cà phê,vol_regime_fixed,Cao,480,0.4113
+Cà phê,enso_phase,La Niña,322,0.2759
+Cà phê,enso_phase,Trung tính,537,0.4602
+Cà phê,enso_phase,El Niño,308,0.2639
+Cà phê,enso_phase_1,La Niña,82,0.0703
+Cà phê,enso_phase_1,Trung tính,958,0.8209
+Cà phê,enso_phase_1,El Niño,127,0.1088
+Cà phê,moisture,Khô,504,0.4319
+Cà phê,moisture,Bình thường,320,0.2742
+Cà phê,moisture,Ẩm,292,0.2502
+Cà phê,moisture,nan,51,0.0437
+Cà phê,period,2004–2010,341,0.2922
+Cà phê,period,2011–2017,365,0.3128
+Cà phê,period,2018–2026,461,0.395
+Ngô,season,"Ngoài vụ (T12–T3, T6, T8)",522,0.4473
+Ngô,season,Gieo trồng (T4–T5),211,0.1808
+Ngô,season,Thụ phấn (T7),121,0.1037
+Ngô,season,Thu hoạch (T9–T11),313,0.2682
+Ngô,vol_regime,Thấp,484,0.4147
+Ngô,vol_regime,Trung bình,340,0.2913
+Ngô,vol_regime,Cao,292,0.2502
+Ngô,vol_regime,nan,51,0.0437
+Ngô,vol_regime_fixed,Thấp,455,0.3899
+Ngô,vol_regime_fixed,Trung bình,401,0.3436
+Ngô,vol_regime_fixed,Cao,311,0.2665
+Ngô,enso_phase,La Niña,322,0.2759
+Ngô,enso_phase,Trung tính,537,0.4602
+Ngô,enso_phase,El Niño,308,0.2639
+Ngô,enso_phase_1,La Niña,82,0.0703
+Ngô,enso_phase_1,Trung tính,958,0.8209
+Ngô,enso_phase_1,El Niño,127,0.1088
+Ngô,moisture,Khô,358,0.3068
+Ngô,moisture,Bình thường,383,0.3282
+Ngô,moisture,Ẩm,375,0.3213
+Ngô,moisture,nan,51,0.0437
+Ngô,period,2004–2010,341,0.2922
+Ngô,period,2011–2017,365,0.3128
+Ngô,period,2018–2026,461,0.395

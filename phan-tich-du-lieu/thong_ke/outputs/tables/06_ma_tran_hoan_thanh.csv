@@ -1,0 +1,12 @@
+Yeu_cau,Da_lam,Bang_chung_File,Da_kiem_chung_bang_thuc_thi,Van_de_con_lai
+Audit repository & dataset (GitHub × Kaggle),Có,01_audit_du_lieu.ipynb; tables/01_*.csv; version_info.json,True,Số Version Kaggle chưa được cung cấp (đã ghi SHA-256)
+"Mục tiêu tổng quát, 5 mục tiêu SMART, câu hỏi, giả thuyết, phạm vi",Có,02 mục 1; tables/02_muc_tieu_cau_hoi.csv,True,—
+Gom nhóm có cơ sở + độ nhạy ngưỡng,Có,02 mục 3; 02_kich_thuoc_nhom.csv; 02_nhom_do_nhay_nguong.csv,True,Không dùng clustering (có lý do)
+"So sánh nhóm (mô tả, CI, effect size) + biểu đồ",Có,02_nhom_*.csv; H03–H09,True,—
+Findings Log,Có,outputs/findings_log.csv/.md,True,—
+"Bivariate: num–num, cat–num, cat–cat, chuỗi thời gian; FDR; ổn định",Có,03_*.csv; 02_target_theo_che_do_bien_dong.csv; H10–H13,True,—
+"Multivariate: tương quan, VIF, hồi quy HAC, tương tác, PCA, ổn định, ngoài mẫu",Có,04_*.csv; H14–H16,True,—
+"ANOVA ≥ 2 bài, kiểm tra giả định, Welch/KW/HAC/bootstrap, post-hoc, effect size, độ nhạy",Có (3 bài),05_*.csv; H17–H18,True,—
+Notebook chạy lại từ đầu,Có,run_all.sh,True,—
+Báo cáo tiếng Việt,Có,phan-tich-du-lieu/bao_cao/bao_cao_phan_tich_thong_ke.md (sinh bởi build_report.py),,Kiểm tra sau khi chạy build_report.py
+Kiểm toán chất lượng,Có,06_kiem_toan_chat_luong.csv; 06_kiem_tra_tu_dong.csv,True,—

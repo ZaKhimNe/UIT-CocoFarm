@@ -1,0 +1,3 @@
+dataset,"Close_ngoai_[Low,High]",High<Low,Gia<=0,Volume=0,luong_mua_am,"Tmax_ngoai_[-30,50]",Tmin>Tmax
+coffee_daily,709,0,0,195,0,0,0
+corn_daily,417,0,0,10,0,0,0

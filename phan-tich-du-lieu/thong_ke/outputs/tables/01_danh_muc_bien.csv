@@ -1,0 +1,611 @@
+dataset,bien,vai_tro,nhom,loai,so_gia_tri_khac_nhau
+coffee_daily,Date,Thời gian,Thời gian,Thời gian,5648
+coffee_daily,Close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2872
+coffee_daily,High,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2842
+coffee_daily,Low,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2795
+coffee_daily,Open,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2733
+coffee_daily,Volume,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,3584
+coffee_daily,is_acu_flag,Chẩn đoán dữ liệu,Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+coffee_daily,is_roll_day,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+coffee_daily,Close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5419
+coffee_daily,log_return,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5520
+coffee_daily,RSI_14,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5633
+coffee_daily,volatility_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5647
+coffee_daily,SMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5643
+coffee_daily,SMA_50,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5645
+coffee_daily,EMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,BB_middle,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5643
+coffee_daily,BB_upper,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5645
+coffee_daily,BB_lower,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5646
+coffee_daily,MACD,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,MACD_signal,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,MACD_hist,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,momentum_1w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5632
+coffee_daily,momentum_1m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5647
+coffee_daily,temperature_2m_max,Biến giải thích (có tại t),Thời tiết,Định lượng,5647
+coffee_daily,temperature_2m_min,Biến giải thích (có tại t),Thời tiết,Định lượng,5647
+coffee_daily,precipitation_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,4727
+coffee_daily,et0_fao_evapotranspiration,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,vpd_max,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,temp_max_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,temp_max_rolling_14d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,temp_max_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,temp_max_diff_1d,Biến giải thích (có tại t),Thời tiết,Định lượng,5647
+coffee_daily,temp_max_std_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,precip_sum_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,4772
+coffee_daily,precip_sum_rolling_14d,Biến giải thích (có tại t),Thời tiết,Định lượng,4918
+coffee_daily,precip_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5021
+coffee_daily,precip_diff_1d,Biến giải thích (có tại t),Thời tiết,Định lượng,3397
+coffee_daily,precip_std_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,4923
+coffee_daily,dry_days_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+coffee_daily,et0_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,et0_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,tmin_min_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,4467
+coffee_daily,frost_risk_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,7
+coffee_daily,heat_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,89
+coffee_daily,gdd_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,temp_max_anom_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,water_balance_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,water_balance_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,precip_anom_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,water_balance_anom_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,vpd_mean_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,weekend_temp_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1174
+coffee_daily,weekend_precip_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1120
+coffee_daily,weekend_et0,Biến giải thích (có tại t),Thời tiết,Định lượng,1174
+coffee_daily,hot_day,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+coffee_daily,dry_day,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+coffee_daily,dry_spell,Biến giải thích (có tại t),Thời tiết,Định lượng,183
+coffee_daily,usd_Open,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,960
+coffee_daily,usd_High,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,967
+coffee_daily,usd_Low,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,969
+coffee_daily,usd_Close,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,954
+coffee_daily,usd_RSI_14,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,982
+coffee_daily,usd_volatility_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,983
+coffee_daily,usd_Close_lag_1w,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,955
+coffee_daily,usd_Close_lag_1m,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,958
+coffee_daily,usd_log_return_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,971
+coffee_daily,usd_volatility_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,983
+coffee_daily,inf_US_CPI,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,267
+coffee_daily,inf_CPI_MoM_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,270
+coffee_daily,inf_CPI_YoY_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,270
+coffee_daily,cal_is_flowering,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+coffee_daily,cal_is_harvest,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+coffee_daily,cal_is_flowering_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,14
+coffee_daily,cal_is_harvest_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,19
+coffee_daily,cal_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,12
+coffee_daily,cal_week_of_year,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,53
+coffee_daily,cal_sin_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+coffee_daily,cal_cos_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+coffee_daily,cal_sin_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,42
+coffee_daily,cal_cos_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,44
+coffee_daily,vix_close,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,822
+coffee_daily,vix_log_return,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1057
+coffee_daily,vix_ma4,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1029
+coffee_daily,vix_regime,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Nhị phân / định tính,3
+coffee_daily,xa_dxy_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5606
+coffee_daily,xa_dxy_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5627
+coffee_daily,xa_spx_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5648
+coffee_daily,xa_spx_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5648
+coffee_daily,xa_oil_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5625
+coffee_daily,xa_oil_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5607
+coffee_daily,xa_dxy_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,5648
+coffee_daily,xa_sugar_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5554
+coffee_daily,xa_sugar_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5599
+coffee_daily,xa_sugar_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,5648
+coffee_daily,cot_nc_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_nc_net_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_nc_net_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_nc_long_short_log,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_comm_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_oi_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,cot_oi_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+coffee_daily,enso_oni,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,178
+coffee_daily,enso_oni_chg_3m,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,188
+coffee_daily,currency_adjusted_close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5510
+coffee_daily,brl_close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5538
+coffee_daily,inflation_pressure,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1003
+coffee_daily,close_lag_1,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2872
+coffee_daily,close_lag_2,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,2872
+coffee_daily,temp_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1175
+coffee_daily,precip_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1121
+coffee_daily,temp_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,precip_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,5648
+coffee_daily,BB_upper_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,BB_lower_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,volatility,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,EMA_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,RSI_adj,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,rv_5d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,rv_10d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,rv_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5647
+coffee_daily,rv_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,hl_range_pct,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5054
+coffee_daily,hl_range_ma5,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5446
+coffee_daily,hl_range_ma20,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,hl_expansion,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5089
+coffee_daily,volume_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5454
+coffee_daily,price_vol_corr,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,usd_rv_5d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1063
+coffee_daily,usd_rv_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1605
+coffee_daily,usd_rv_ratio,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1526
+coffee_daily,px_sma20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,px_sma50_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,px_ema20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,bb_width,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5644
+coffee_daily,macd_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,macd_signal_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,macd_hist_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,adj_ema_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,adj_bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,adj_vol_cv,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,ret_2w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5636
+coffee_daily,ret_3m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5645
+coffee_daily,px_z_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+coffee_daily,px_drawdown_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5258
+coffee_daily,px_runup_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5235
+coffee_daily,usd_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,5507
+coffee_daily,vix_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,5643
+coffee_daily,return_future,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5632
+coffee_daily,eval_exclude,Chỉ dùng lọc mẫu đánh giá (nhìn tương lai),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_daily,sessions_to_expiry,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,64
+coffee_daily,target_binary,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_daily,target_soft,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5632
+coffee_daily,target_reg,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5632
+coffee_daily,target,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_daily,target_mc_down,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5632
+coffee_daily,target_mc_flat,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5628
+coffee_daily,target_mc_up,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5632
+coffee_daily,target_multiclass,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,3
+coffee_weekly,Date,Thời gian,Thời gian,Thời gian,1167
+coffee_weekly,Close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,973
+coffee_weekly,High,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,920
+coffee_weekly,Low,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,933
+coffee_weekly,Open,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,937
+coffee_weekly,Volume,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1065
+coffee_weekly,Close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1163
+coffee_weekly,is_roll_day,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+coffee_weekly,is_acu_flag,Chẩn đoán dữ liệu,Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+coffee_weekly,RSI_14,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1164
+coffee_weekly,volatility_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,SMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,SMA_50,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,EMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,BB_upper,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,BB_lower,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,MACD,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,MACD_signal,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,MACD_hist,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,momentum_1w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1166
+coffee_weekly,momentum_1m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,temperature_2m_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,precipitation_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1152
+coffee_weekly,et0_fao_evapotranspiration,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,weekend_temp_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,weekend_precip_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1158
+coffee_weekly,weekend_et0,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,hot_day,Biến giải thích (có tại t),Thời tiết,Định lượng,42
+coffee_weekly,dry_day,Biến giải thích (có tại t),Thời tiết,Định lượng,45
+coffee_weekly,dry_spell,Biến giải thích (có tại t),Thời tiết,Định lượng,132
+coffee_weekly,tmin_min_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1090
+coffee_weekly,frost_risk_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,7
+coffee_weekly,heat_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,78
+coffee_weekly,gdd_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,water_balance_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,water_balance_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,vpd_mean_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,temp_max_anom_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,precip_anom_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,water_balance_anom_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,usd_Open,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1057
+coffee_weekly,usd_High,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1063
+coffee_weekly,usd_Low,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1067
+coffee_weekly,usd_Close,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1045
+coffee_weekly,usd_RSI_14,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1082
+coffee_weekly,usd_volatility_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1083
+coffee_weekly,usd_Close_lag_1w,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1048
+coffee_weekly,usd_Close_lag_1m,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1057
+coffee_weekly,usd_log_return_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1069
+coffee_weekly,usd_volatility_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1083
+coffee_weekly,inf_US_CPI,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,265
+coffee_weekly,inf_CPI_MoM_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,268
+coffee_weekly,inf_CPI_YoY_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,268
+coffee_weekly,cal_is_flowering,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+coffee_weekly,cal_is_harvest,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+coffee_weekly,cal_is_flowering_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,15
+coffee_weekly,cal_is_harvest_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,20
+coffee_weekly,cal_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,12
+coffee_weekly,cal_week_of_year,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,53
+coffee_weekly,cal_sin_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+coffee_weekly,cal_cos_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+coffee_weekly,cal_sin_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,42
+coffee_weekly,cal_cos_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,44
+coffee_weekly,vix_close,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,884
+coffee_weekly,vix_log_return,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1167
+coffee_weekly,vix_ma4,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1133
+coffee_weekly,vix_regime,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Nhị phân / định tính,3
+coffee_weekly,xa_dxy_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1163
+coffee_weekly,xa_dxy_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1166
+coffee_weekly,xa_spx_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+coffee_weekly,xa_spx_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+coffee_weekly,xa_oil_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1166
+coffee_weekly,xa_oil_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1162
+coffee_weekly,xa_dxy_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+coffee_weekly,xa_sugar_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1159
+coffee_weekly,xa_sugar_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1163
+coffee_weekly,xa_sugar_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+coffee_weekly,cot_nc_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_nc_net_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_nc_net_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_nc_long_short_log,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_comm_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_oi_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,cot_oi_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+coffee_weekly,enso_oni,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,178
+coffee_weekly,enso_oni_chg_3m,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,188
+coffee_weekly,currency_adjusted_close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1161
+coffee_weekly,brl_close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1166
+coffee_weekly,inflation_pressure,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1103
+coffee_weekly,close_lag_1,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,973
+coffee_weekly,close_lag_2,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,973
+coffee_weekly,temp_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,precip_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1158
+coffee_weekly,temp_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,precip_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+coffee_weekly,BB_upper_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,BB_lower_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,volatility,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,EMA_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,RSI_adj,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1032
+coffee_weekly,rv_5d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,rv_10d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,rv_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,rv_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,hl_range_pct,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1166
+coffee_weekly,hl_range_ma5,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,hl_range_ma20,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,hl_expansion,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,volume_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,price_vol_corr,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,usd_rv_5d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1090
+coffee_weekly,usd_rv_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1106
+coffee_weekly,usd_rv_ratio,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1091
+coffee_weekly,px_sma20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,px_sma50_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,px_ema20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,bb_width,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,macd_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,macd_signal_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,macd_hist_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,adj_ema_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,adj_bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,adj_vol_cv,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,ret_2w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1165
+coffee_weekly,ret_3m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,px_z_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+coffee_weekly,px_drawdown_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1071
+coffee_weekly,px_runup_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1059
+coffee_weekly,usd_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1137
+coffee_weekly,vix_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1167
+coffee_weekly,return_future,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1165
+coffee_weekly,eval_exclude,Chỉ dùng lọc mẫu đánh giá (nhìn tương lai),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_weekly,sessions_to_expiry,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,64
+coffee_weekly,target_binary,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_weekly,target_soft,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1165
+coffee_weekly,target_reg,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1165
+coffee_weekly,target,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+coffee_weekly,target_mc_down,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1165
+coffee_weekly,target_mc_flat,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1164
+coffee_weekly,target_mc_up,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1165
+coffee_weekly,target_multiclass,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,3
+corn_daily,Date,Thời gian,Thời gian,Thời gian,5655
+corn_daily,Close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1846
+corn_daily,High,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1868
+corn_daily,Low,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1806
+corn_daily,Open,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1804
+corn_daily,Volume,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5391
+corn_daily,is_acu_flag,Chẩn đoán dữ liệu,Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+corn_daily,is_roll_day,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+corn_daily,Close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5240
+corn_daily,log_return,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5398
+corn_daily,RSI_14,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5562
+corn_daily,volatility_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5652
+corn_daily,SMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5623
+corn_daily,SMA_50,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5650
+corn_daily,EMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,BB_middle,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5623
+corn_daily,BB_upper,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5646
+corn_daily,BB_lower,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+corn_daily,MACD,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,MACD_signal,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,MACD_hist,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,momentum_1w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5582
+corn_daily,momentum_1m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5636
+corn_daily,temperature_2m_max,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,temperature_2m_min,Biến giải thích (có tại t),Thời tiết,Định lượng,5653
+corn_daily,precipitation_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,5372
+corn_daily,et0_fao_evapotranspiration,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,vpd_max,Biến giải thích (có tại t),Thời tiết,Định lượng,5654
+corn_daily,temp_max_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,temp_max_rolling_14d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,temp_max_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,temp_max_diff_1d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,temp_max_std_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,precip_sum_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5365
+corn_daily,precip_sum_rolling_14d,Biến giải thích (có tại t),Thời tiết,Định lượng,5390
+corn_daily,precip_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5385
+corn_daily,precip_diff_1d,Biến giải thích (có tại t),Thời tiết,Định lượng,3748
+corn_daily,precip_std_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5407
+corn_daily,dry_days_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+corn_daily,et0_rolling_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,et0_cumsum_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,tmin_min_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,3870
+corn_daily,frost_risk_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,151
+corn_daily,heat_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,81
+corn_daily,gdd_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5132
+corn_daily,temp_max_anom_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,water_balance_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,water_balance_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,precip_anom_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,5654
+corn_daily,water_balance_anom_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,vpd_mean_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,weekend_temp_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1174
+corn_daily,weekend_precip_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1173
+corn_daily,weekend_et0,Biến giải thích (có tại t),Thời tiết,Định lượng,1174
+corn_daily,hot_day,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+corn_daily,cold_day,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+corn_daily,dry_day,Biến giải thích (có tại t),Thời tiết,Định lượng,6
+corn_daily,dry_spell,Biến giải thích (có tại t),Thời tiết,Định lượng,32
+corn_daily,usd_Open,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,961
+corn_daily,usd_High,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,968
+corn_daily,usd_Low,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,970
+corn_daily,usd_Close,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,954
+corn_daily,usd_RSI_14,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,983
+corn_daily,usd_volatility_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,984
+corn_daily,usd_Close_lag_1w,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,956
+corn_daily,usd_Close_lag_1m,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,959
+corn_daily,usd_log_return_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,972
+corn_daily,usd_volatility_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,984
+corn_daily,inf_US_CPI,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,267
+corn_daily,inf_CPI_MoM_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,270
+corn_daily,inf_CPI_YoY_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,270
+corn_daily,cal_is_planting,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_daily,cal_is_pollination,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_daily,cal_is_harvest,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_daily,cal_is_planting_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_daily,cal_is_pollination_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,7
+corn_daily,cal_is_harvest_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,14
+corn_daily,cal_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,12
+corn_daily,cal_week_of_year,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,53
+corn_daily,cal_sin_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_daily,cal_cos_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_daily,cal_sin_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,42
+corn_daily,cal_cos_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,44
+corn_daily,vix_close,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,823
+corn_daily,vix_log_return,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1058
+corn_daily,vix_ma4,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1030
+corn_daily,vix_regime,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Nhị phân / định tính,3
+corn_daily,xa_dxy_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5613
+corn_daily,xa_dxy_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5634
+corn_daily,xa_spx_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5655
+corn_daily,xa_spx_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5655
+corn_daily,xa_oil_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5631
+corn_daily,xa_oil_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,5614
+corn_daily,xa_dxy_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,5655
+corn_daily,xa_soy_corn_ratio,Biến giải thích (có tại t),Liên thị trường,Định lượng,5619
+corn_daily,xa_soy_corn_ratio_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,5655
+corn_daily,xa_wheat_corn_ratio,Biến giải thích (có tại t),Liên thị trường,Định lượng,5583
+corn_daily,xa_wheat_corn_ratio_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,5655
+corn_daily,cot_nc_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_nc_net_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_nc_net_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_nc_long_short_log,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_comm_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_oi_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,cot_oi_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,1174
+corn_daily,enso_oni,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,178
+corn_daily,enso_oni_chg_3m,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,188
+corn_daily,currency_adjusted_close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5254
+corn_daily,brl_close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5459
+corn_daily,inflation_pressure,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1004
+corn_daily,close_lag_1,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1847
+corn_daily,close_lag_2,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1847
+corn_daily,temp_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1174
+corn_daily,precip_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1173
+corn_daily,temp_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,precip_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,5655
+corn_daily,BB_upper_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,BB_lower_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,volatility,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,EMA_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,RSI_adj,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5642
+corn_daily,rv_5d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5651
+corn_daily,rv_10d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5654
+corn_daily,rv_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5652
+corn_daily,rv_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,hl_range_pct,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5146
+corn_daily,hl_range_ma5,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5648
+corn_daily,hl_range_ma20,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5654
+corn_daily,hl_expansion,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5614
+corn_daily,volume_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5646
+corn_daily,price_vol_corr,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,usd_rv_5d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1064
+corn_daily,usd_rv_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1605
+corn_daily,usd_rv_ratio,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1527
+corn_daily,px_sma20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5654
+corn_daily,px_sma50_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,px_ema20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,bb_width,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5646
+corn_daily,macd_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,macd_signal_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,macd_hist_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,adj_ema_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,adj_bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,adj_vol_cv,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,ret_2w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5581
+corn_daily,ret_3m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5647
+corn_daily,px_z_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5655
+corn_daily,px_drawdown_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5109
+corn_daily,px_runup_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,5027
+corn_daily,usd_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,5510
+corn_daily,vix_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,5651
+corn_daily,return_future,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5601
+corn_daily,eval_exclude,Chỉ dùng lọc mẫu đánh giá (nhìn tương lai),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_daily,sessions_to_expiry,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,65
+corn_daily,target_binary,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_daily,target_soft,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5601
+corn_daily,target_reg,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5601
+corn_daily,target,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_daily,target_mc_down,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5600
+corn_daily,target_mc_flat,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5579
+corn_daily,target_mc_up,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,5601
+corn_daily,target_multiclass,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,3
+corn_weekly,Date,Thời gian,Thời gian,Thời gian,1167
+corn_weekly,Close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,802
+corn_weekly,High,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,805
+corn_weekly,Low,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,787
+corn_weekly,Open,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,797
+corn_weekly,Volume,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,Close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1159
+corn_weekly,is_roll_day,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+corn_weekly,is_acu_flag,Chẩn đoán dữ liệu,Thị trường (giá/khối lượng/chỉ báo),Nhị phân / định tính,2
+corn_weekly,RSI_14,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1162
+corn_weekly,volatility_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,SMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1166
+corn_weekly,SMA_50,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,EMA_20,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,BB_upper,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,BB_lower,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,MACD,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,MACD_signal,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,MACD_hist,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,momentum_1w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1162
+corn_weekly,momentum_1m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1166
+corn_weekly,temperature_2m_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,precipitation_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,et0_fao_evapotranspiration,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,weekend_temp_max,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,weekend_precip_sum,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,weekend_et0,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,hot_day,Biến giải thích (có tại t),Thời tiết,Định lượng,42
+corn_weekly,cold_day,Biến giải thích (có tại t),Thời tiết,Định lượng,46
+corn_weekly,dry_day,Biến giải thích (có tại t),Thời tiết,Định lượng,30
+corn_weekly,dry_spell,Biến giải thích (có tại t),Thời tiết,Định lượng,22
+corn_weekly,tmin_min_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1018
+corn_weekly,frost_risk_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,139
+corn_weekly,heat_days_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,60
+corn_weekly,gdd_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1148
+corn_weekly,water_balance_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,water_balance_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,vpd_mean_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,temp_max_anom_7d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,precip_anom_30d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,water_balance_anom_90d,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,usd_Open,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1057
+corn_weekly,usd_High,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1063
+corn_weekly,usd_Low,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1067
+corn_weekly,usd_Close,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1045
+corn_weekly,usd_RSI_14,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1082
+corn_weekly,usd_volatility_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1083
+corn_weekly,usd_Close_lag_1w,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1048
+corn_weekly,usd_Close_lag_1m,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,1057
+corn_weekly,usd_log_return_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1069
+corn_weekly,usd_volatility_lag_1w,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1083
+corn_weekly,inf_US_CPI,Mức giá không dừng (tham chiếu),Vĩ mô / tỷ giá / VIX,Định lượng,265
+corn_weekly,inf_CPI_MoM_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,268
+corn_weekly,inf_CPI_YoY_pct,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,268
+corn_weekly,cal_is_planting,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_weekly,cal_is_pollination,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_weekly,cal_is_harvest,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Nhị phân / định tính,2
+corn_weekly,cal_is_planting_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_weekly,cal_is_pollination_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,7
+corn_weekly,cal_is_harvest_duration,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,15
+corn_weekly,cal_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,12
+corn_weekly,cal_week_of_year,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,53
+corn_weekly,cal_sin_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_weekly,cal_cos_month,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,11
+corn_weekly,cal_sin_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,42
+corn_weekly,cal_cos_week,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,44
+corn_weekly,vix_close,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,884
+corn_weekly,vix_log_return,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1167
+corn_weekly,vix_ma4,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1133
+corn_weekly,vix_regime,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Nhị phân / định tính,3
+corn_weekly,xa_dxy_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1163
+corn_weekly,xa_dxy_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1166
+corn_weekly,xa_spx_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+corn_weekly,xa_spx_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+corn_weekly,xa_oil_ret_5d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1166
+corn_weekly,xa_oil_ret_21d,Biến giải thích (có tại t),Liên thị trường,Định lượng,1162
+corn_weekly,xa_dxy_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+corn_weekly,xa_soy_corn_ratio,Biến giải thích (có tại t),Liên thị trường,Định lượng,1166
+corn_weekly,xa_soy_corn_ratio_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+corn_weekly,xa_wheat_corn_ratio,Biến giải thích (có tại t),Liên thị trường,Định lượng,1165
+corn_weekly,xa_wheat_corn_ratio_z_1y,Biến giải thích (có tại t),Liên thị trường,Định lượng,1167
+corn_weekly,cot_nc_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_nc_net_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_nc_net_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_nc_long_short_log,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_comm_net_pct_oi,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_oi_chg_4w,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,cot_oi_z_1y,Biến giải thích (có tại t),Vị thế (CFTC COT),Định lượng,978
+corn_weekly,enso_oni,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,178
+corn_weekly,enso_oni_chg_3m,Biến giải thích (có tại t),Khí hậu (ENSO),Định lượng,188
+corn_weekly,currency_adjusted_close,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1154
+corn_weekly,brl_close_rolladj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,inflation_pressure,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1103
+corn_weekly,close_lag_1,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,803
+corn_weekly,close_lag_2,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,803
+corn_weekly,temp_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,precip_bio_lag,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,temp_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,precip_wavelet_trend,Biến giải thích (có tại t),Thời tiết,Định lượng,1167
+corn_weekly,BB_upper_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,BB_lower_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,volatility,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,EMA_adj,Mức giá không dừng (tham chiếu),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,RSI_adj,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1010
+corn_weekly,rv_5d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,rv_10d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,rv_20d,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,rv_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,hl_range_pct,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1157
+corn_weekly,hl_range_ma5,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,hl_range_ma20,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,hl_expansion,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,volume_ratio,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,price_vol_corr,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,usd_rv_5d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1090
+corn_weekly,usd_rv_20d,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1106
+corn_weekly,usd_rv_ratio,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1091
+corn_weekly,px_sma20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,px_sma50_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,px_ema20_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,bb_width,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,macd_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,macd_signal_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,macd_hist_norm,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,adj_ema_gap,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,adj_bb_pctb,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,adj_vol_cv,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,ret_2w,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1162
+corn_weekly,ret_3m,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,px_z_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1167
+corn_weekly,px_drawdown_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1078
+corn_weekly,px_runup_1y,Biến giải thích (có tại t),Thị trường (giá/khối lượng/chỉ báo),Định lượng,1025
+corn_weekly,usd_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1137
+corn_weekly,vix_z_1y,Biến giải thích (có tại t),Vĩ mô / tỷ giá / VIX,Định lượng,1167
+corn_weekly,return_future,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1162
+corn_weekly,eval_exclude,Chỉ dùng lọc mẫu đánh giá (nhìn tương lai),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_weekly,sessions_to_expiry,Biến giải thích (có tại t),Lịch mùa vụ / hợp đồng,Định lượng,64
+corn_weekly,target_binary,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_weekly,target_soft,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1162
+corn_weekly,target_reg,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1162
+corn_weekly,target,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,2
+corn_weekly,target_mc_down,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1162
+corn_weekly,target_mc_flat,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1159
+corn_weekly,target_mc_up,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Định lượng,1162
+corn_weekly,target_multiclass,Mục tiêu / tương lai (không dùng làm X),Mục tiêu/đánh giá,Nhị phân / định tính,3

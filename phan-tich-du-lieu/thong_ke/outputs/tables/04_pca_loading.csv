@@ -1,0 +1,142 @@
+mat_hang,PC,bien,loading
+Cà phê,PC1,temperature_2m_max,0.1708
+Cà phê,PC1,precipitation_sum,-0.2476
+Cà phê,PC1,et0_fao_evapotranspiration,0.2369
+Cà phê,PC1,weekend_temp_max,0.1552
+Cà phê,PC1,weekend_precip_sum,-0.2573
+Cà phê,PC1,weekend_et0,0.2123
+Cà phê,PC1,hot_day,0.2532
+Cà phê,PC1,dry_day,0.2026
+Cà phê,PC1,dry_spell,0.1977
+Cà phê,PC1,tmin_min_7d,-0.1273
+Cà phê,PC1,frost_risk_days_30d,0.0395
+Cà phê,PC1,heat_days_30d,0.1883
+Cà phê,PC1,gdd_30d,-0.0619
+Cà phê,PC1,water_balance_30d,-0.3076
+Cà phê,PC1,water_balance_90d,-0.2921
+Cà phê,PC1,vpd_mean_7d,0.34
+Cà phê,PC1,temp_max_anom_7d,0.1907
+Cà phê,PC1,precip_anom_30d,-0.185
+Cà phê,PC1,water_balance_anom_90d,-0.1391
+Cà phê,PC1,temp_bio_lag,0.1002
+Cà phê,PC1,precip_bio_lag,0.1911
+Cà phê,PC1,temp_wavelet_trend,-0.0891
+Cà phê,PC1,precip_wavelet_trend,-0.277
+Cà phê,PC2,temperature_2m_max,0.2979
+Cà phê,PC2,precipitation_sum,0.1634
+Cà phê,PC2,et0_fao_evapotranspiration,0.2437
+Cà phê,PC2,weekend_temp_max,0.3096
+Cà phê,PC2,weekend_precip_sum,0.156
+Cà phê,PC2,weekend_et0,0.259
+Cà phê,PC2,hot_day,0.1924
+Cà phê,PC2,dry_day,-0.236
+Cà phê,PC2,dry_spell,-0.1848
+Cà phê,PC2,tmin_min_7d,0.344
+Cà phê,PC2,frost_risk_days_30d,-0.1048
+Cà phê,PC2,heat_days_30d,0.1899
+Cà phê,PC2,gdd_30d,0.3743
+Cà phê,PC2,water_balance_30d,0.1255
+Cà phê,PC2,water_balance_90d,0.1086
+Cà phê,PC2,vpd_mean_7d,0.0672
+Cà phê,PC2,temp_max_anom_7d,0.1817
+Cà phê,PC2,precip_anom_30d,-0.0988
+Cà phê,PC2,water_balance_anom_90d,-0.098
+Cà phê,PC2,temp_bio_lag,-0.1386
+Cà phê,PC2,precip_bio_lag,-0.1059
+Cà phê,PC2,temp_wavelet_trend,0.2934
+Cà phê,PC2,precip_wavelet_trend,0.0682
+Cà phê,PC3,temperature_2m_max,0.072
+Cà phê,PC3,precipitation_sum,0.2723
+Cà phê,PC3,et0_fao_evapotranspiration,0.088
+Cà phê,PC3,weekend_temp_max,0.0378
+Cà phê,PC3,weekend_precip_sum,0.2455
+Cà phê,PC3,weekend_et0,0.0892
+Cà phê,PC3,hot_day,0.1436
+Cà phê,PC3,dry_day,0.0156
+Cà phê,PC3,dry_spell,0.1567
+Cà phê,PC3,tmin_min_7d,0.0355
+Cà phê,PC3,frost_risk_days_30d,-0.0731
+Cà phê,PC3,heat_days_30d,0.2305
+Cà phê,PC3,gdd_30d,0.0087
+Cà phê,PC3,water_balance_30d,0.1719
+Cà phê,PC3,water_balance_90d,-0.1263
+Cà phê,PC3,vpd_mean_7d,0.0635
+Cà phê,PC3,temp_max_anom_7d,-0.2847
+Cà phê,PC3,precip_anom_30d,0.4515
+Cà phê,PC3,water_balance_anom_90d,0.3699
+Cà phê,PC3,temp_bio_lag,-0.1063
+Cà phê,PC3,precip_bio_lag,0.3955
+Cà phê,PC3,temp_wavelet_trend,-0.1978
+Cà phê,PC3,precip_wavelet_trend,-0.2448
+Ngô,PC1,temperature_2m_max,0.2833
+Ngô,PC1,precipitation_sum,0.0777
+Ngô,PC1,et0_fao_evapotranspiration,0.2782
+Ngô,PC1,weekend_temp_max,0.2832
+Ngô,PC1,weekend_precip_sum,0.0759
+Ngô,PC1,weekend_et0,0.2831
+Ngô,PC1,hot_day,0.2042
+Ngô,PC1,cold_day,-0.2592
+Ngô,PC1,dry_day,-0.0316
+Ngô,PC1,dry_spell,-0.0142
+Ngô,PC1,tmin_min_7d,0.2862
+Ngô,PC1,frost_risk_days_30d,-0.2844
+Ngô,PC1,heat_days_30d,0.206
+Ngô,PC1,gdd_30d,0.2893
+Ngô,PC1,water_balance_30d,-0.2119
+Ngô,PC1,water_balance_90d,-0.2055
+Ngô,PC1,vpd_mean_7d,0.2892
+Ngô,PC1,temp_max_anom_7d,0.0744
+Ngô,PC1,precip_anom_30d,-0.0385
+Ngô,PC1,water_balance_anom_90d,-0.0497
+Ngô,PC1,temp_bio_lag,0.1532
+Ngô,PC1,precip_bio_lag,0.101
+Ngô,PC1,temp_wavelet_trend,0.1857
+Ngô,PC1,precip_wavelet_trend,0.1508
+Ngô,PC2,temperature_2m_max,0.0581
+Ngô,PC2,precipitation_sum,0.3535
+Ngô,PC2,et0_fao_evapotranspiration,0.0184
+Ngô,PC2,weekend_temp_max,0.0612
+Ngô,PC2,weekend_precip_sum,0.3613
+Ngô,PC2,weekend_et0,0.0192
+Ngô,PC2,hot_day,-0.0757
+Ngô,PC2,cold_day,-0.0785
+Ngô,PC2,dry_day,-0.2281
+Ngô,PC2,dry_spell,-0.1696
+Ngô,PC2,tmin_min_7d,0.0821
+Ngô,PC2,frost_risk_days_30d,-0.0708
+Ngô,PC2,heat_days_30d,-0.1354
+Ngô,PC2,gdd_30d,0.0442
+Ngô,PC2,water_balance_30d,0.3081
+Ngô,PC2,water_balance_90d,0.269
+Ngô,PC2,vpd_mean_7d,-0.0451
+Ngô,PC2,temp_max_anom_7d,-0.1007
+Ngô,PC2,precip_anom_30d,0.4209
+Ngô,PC2,water_balance_anom_90d,0.4005
+Ngô,PC2,temp_bio_lag,-0.0464
+Ngô,PC2,precip_bio_lag,0.095
+Ngô,PC2,temp_wavelet_trend,-0.0559
+Ngô,PC2,precip_wavelet_trend,0.2841
+Ngô,PC3,temperature_2m_max,-0.0839
+Ngô,PC3,precipitation_sum,-0.17
+Ngô,PC3,et0_fao_evapotranspiration,-0.1633
+Ngô,PC3,weekend_temp_max,-0.0578
+Ngô,PC3,weekend_precip_sum,-0.0589
+Ngô,PC3,weekend_et0,-0.1348
+Ngô,PC3,hot_day,-0.0811
+Ngô,PC3,cold_day,0.0845
+Ngô,PC3,dry_day,0.3273
+Ngô,PC3,dry_spell,0.3267
+Ngô,PC3,tmin_min_7d,-0.0259
+Ngô,PC3,frost_risk_days_30d,-0.0615
+Ngô,PC3,heat_days_30d,-0.0474
+Ngô,PC3,gdd_30d,0.0395
+Ngô,PC3,water_balance_30d,0.0586
+Ngô,PC3,water_balance_90d,-0.0746
+Ngô,PC3,vpd_mean_7d,-0.0946
+Ngô,PC3,temp_max_anom_7d,-0.1274
+Ngô,PC3,precip_anom_30d,0.0869
+Ngô,PC3,water_balance_anom_90d,0.204
+Ngô,PC3,temp_bio_lag,0.4627
+Ngô,PC3,precip_bio_lag,0.2706
+Ngô,PC3,temp_wavelet_trend,0.4222
+Ngô,PC3,precip_wavelet_trend,0.3573

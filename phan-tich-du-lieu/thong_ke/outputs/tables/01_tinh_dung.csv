@@ -1,0 +1,43 @@
+dataset,bien,ADF_p,KPSS_p,ket_luan
+coffee_weekly,r_pct,0.0,0.1,Dừng
+coffee_weekly,absr_pct,0.0,0.0185,Không thống nhất / dai dẳng
+coffee_weekly,ret_2w,0.0,0.1,Dừng
+coffee_weekly,ret_3m,0.0,0.1,Dừng
+coffee_weekly,px_z_1y,0.0,0.1,Dừng
+coffee_weekly,volatility_20d,0.0001,0.0246,Không thống nhất / dai dẳng
+coffee_weekly,volume_ratio,0.0,0.1,Dừng
+coffee_weekly,precip_anom_30d,0.0,0.0737,Dừng
+coffee_weekly,water_balance_anom_90d,0.0,0.01,Không thống nhất / dai dẳng
+coffee_weekly,temp_max_anom_7d,0.0,0.01,Không thống nhất / dai dẳng
+coffee_weekly,frost_risk_days_30d,0.0,0.0174,Không thống nhất / dai dẳng
+coffee_weekly,heat_days_30d,0.0,0.0575,Dừng
+coffee_weekly,usd_log_return_lag_1w,0.0001,0.1,Dừng
+coffee_weekly,usd_z_1y,0.0,0.0317,Không thống nhất / dai dẳng
+coffee_weekly,inf_CPI_YoY_pct,0.0494,0.0108,Không thống nhất / dai dẳng
+coffee_weekly,vix_z_1y,0.0,0.1,Dừng
+coffee_weekly,cot_nc_net_z_1y,0.0,0.1,Dừng
+coffee_weekly,cot_nc_net_chg_4w,0.0,0.1,Dừng
+coffee_weekly,enso_oni,0.0002,0.1,Dừng
+coffee_weekly,xa_dxy_ret_21d,0.0,0.1,Dừng
+coffee_weekly,xa_oil_ret_21d,0.0,0.1,Dừng
+corn_weekly,r_pct,0.0,0.1,Dừng
+corn_weekly,absr_pct,0.0,0.01,Không thống nhất / dai dẳng
+corn_weekly,ret_2w,0.0,0.1,Dừng
+corn_weekly,ret_3m,0.0,0.1,Dừng
+corn_weekly,px_z_1y,0.0,0.1,Dừng
+corn_weekly,volatility_20d,0.0,0.01,Không thống nhất / dai dẳng
+corn_weekly,volume_ratio,0.0,0.0323,Không thống nhất / dai dẳng
+corn_weekly,precip_anom_30d,0.0,0.1,Dừng
+corn_weekly,water_balance_anom_90d,0.0,0.1,Dừng
+corn_weekly,temp_max_anom_7d,0.0,0.0156,Không thống nhất / dai dẳng
+corn_weekly,frost_risk_days_30d,0.0,0.1,Dừng
+corn_weekly,heat_days_30d,0.0,0.1,Dừng
+corn_weekly,usd_log_return_lag_1w,0.0001,0.1,Dừng
+corn_weekly,usd_z_1y,0.0,0.0317,Không thống nhất / dai dẳng
+corn_weekly,inf_CPI_YoY_pct,0.0494,0.0108,Không thống nhất / dai dẳng
+corn_weekly,vix_z_1y,0.0,0.1,Dừng
+corn_weekly,cot_nc_net_z_1y,0.0,0.1,Dừng
+corn_weekly,cot_nc_net_chg_4w,0.0,0.1,Dừng
+corn_weekly,enso_oni,0.0002,0.1,Dừng
+corn_weekly,xa_dxy_ret_21d,0.0,0.1,Dừng
+corn_weekly,xa_oil_ret_21d,0.0,0.1,Dừng

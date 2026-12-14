@@ -1,0 +1,51 @@
+nhom,n,mean,mean_lo,mean_hi,diff_vs_ref,diff_lo,diff_hi,ref,mat_hang,Y,block,nhan_to,CI_loai_tru_0
+La Niña,322,-0.0416,-0.4608,0.3937,0.0,,,La Niña,Cà phê,r,10,enso_phase,False
+Trung tính,537,0.2503,-0.1461,0.6568,0.2919,-0.311,0.8533,La Niña,Cà phê,r,10,enso_phase,False
+El Niño,308,0.1001,-0.364,0.5781,0.1417,-0.4909,0.7829,La Niña,Cà phê,r,10,enso_phase,False
+La Niña,322,-0.0416,-0.4755,0.4438,0.0,,,La Niña,Cà phê,r,26,enso_phase,False
+Trung tính,537,0.2503,-0.1382,0.6705,0.2919,-0.2923,0.8851,La Niña,Cà phê,r,26,enso_phase,False
+El Niño,308,0.1001,-0.4285,0.6404,0.1417,-0.5648,0.8428,La Niña,Cà phê,r,26,enso_phase,False
+La Niña,322,-0.0416,-0.5179,0.4173,0.0,,,La Niña,Cà phê,r,52,enso_phase,False
+Trung tính,537,0.2503,-0.1168,0.6369,0.2919,-0.2619,0.8655,La Niña,Cà phê,r,52,enso_phase,False
+El Niño,308,0.1001,-0.5272,0.6843,0.1417,-0.5773,0.8413,La Niña,Cà phê,r,52,enso_phase,False
+Ngoài vụ (T12–T4),456,0.0764,-0.3019,0.492,0.0,,,Ngoài vụ (T12–T4),Cà phê,r,10,season,False
+Ra hoa (T9–T11),294,0.1946,-0.3744,0.7613,0.1183,-0.5757,0.8045,Ngoài vụ (T12–T4),Cà phê,r,10,season,False
+Thu hoạch (T5–T8),417,0.1433,-0.2791,0.5694,0.067,-0.5383,0.6787,Ngoài vụ (T12–T4),Cà phê,r,10,season,False
+La Niña,322,3.1298,2.8785,3.3806,0.0,,,La Niña,Cà phê,|r|,10,enso_phase,False
+Trung tính,537,3.6756,3.3668,4.0176,0.5458,0.1232,0.9817,La Niña,Cà phê,|r|,10,enso_phase,True
+El Niño,308,3.634,3.2596,4.0252,0.5042,0.0588,0.9729,La Niña,Cà phê,|r|,10,enso_phase,True
+La Niña,322,3.1298,2.8391,3.4016,0.0,,,La Niña,Cà phê,|r|,26,enso_phase,False
+Trung tính,537,3.6756,3.3434,4.0589,0.5458,0.1416,0.9915,La Niña,Cà phê,|r|,26,enso_phase,True
+El Niño,308,3.634,3.1898,4.0839,0.5042,-0.0062,1.016,La Niña,Cà phê,|r|,26,enso_phase,False
+La Niña,322,3.1298,2.8098,3.3761,0.0,,,La Niña,Cà phê,|r|,52,enso_phase,False
+Trung tính,537,3.6756,3.3095,4.0615,0.5458,0.1331,0.983,La Niña,Cà phê,|r|,52,enso_phase,True
+El Niño,308,3.634,3.1641,4.1068,0.5042,-0.003,1.0602,La Niña,Cà phê,|r|,52,enso_phase,False
+Ngoài vụ (T12–T4),456,3.2977,2.9812,3.6277,0.0,,,Ngoài vụ (T12–T4),Cà phê,|r|,10,season,False
+Ra hoa (T9–T11),294,3.7572,3.4611,4.0703,0.4595,0.0144,0.9078,Ngoài vụ (T12–T4),Cà phê,|r|,10,season,True
+Thu hoạch (T5–T8),417,3.5792,3.2611,3.9348,0.2815,-0.1691,0.7486,Ngoài vụ (T12–T4),Cà phê,|r|,10,season,False
+La Niña,322,0.6358,0.2429,1.054,0.0,,,La Niña,Ngô,r,10,enso_phase,False
+Trung tính,537,-0.1654,-0.4882,0.1511,-0.8012,-1.3271,-0.3136,La Niña,Ngô,r,10,enso_phase,True
+El Niño,308,-0.2936,-0.637,0.0567,-0.9294,-1.4615,-0.3948,La Niña,Ngô,r,10,enso_phase,True
+La Niña,322,0.6358,0.2401,1.066,0.0,,,La Niña,Ngô,r,26,enso_phase,False
+Trung tính,537,-0.1654,-0.4864,0.1475,-0.8012,-1.2704,-0.3397,La Niña,Ngô,r,26,enso_phase,True
+El Niño,308,-0.2936,-0.5494,-0.0221,-0.9294,-1.4365,-0.4601,La Niña,Ngô,r,26,enso_phase,True
+La Niña,322,0.6358,0.2261,1.0519,0.0,,,La Niña,Ngô,r,52,enso_phase,False
+Trung tính,537,-0.1654,-0.4764,0.1528,-0.8012,-1.2313,-0.3563,La Niña,Ngô,r,52,enso_phase,True
+El Niño,308,-0.2936,-0.5084,-0.0359,-0.9294,-1.4345,-0.441,La Niña,Ngô,r,52,enso_phase,True
+"Ngoài vụ (T12–T3, T6, T8)",522,0.1381,-0.1737,0.4806,0.0,,,"Ngoài vụ (T12–T3, T6, T8)",Ngô,r,10,season,False
+Gieo trồng (T4–T5),211,0.271,-0.1468,0.6997,0.1329,-0.446,0.6606,"Ngoài vụ (T12–T3, T6, T8)",Ngô,r,10,season,False
+Thụ phấn (T7),121,-0.7705,-1.5298,-0.0385,-0.9086,-1.7996,-0.1041,"Ngoài vụ (T12–T3, T6, T8)",Ngô,r,10,season,True
+Thu hoạch (T9–T11),313,-0.0337,-0.4914,0.4474,-0.1718,-0.7664,0.4359,"Ngoài vụ (T12–T3, T6, T8)",Ngô,r,10,season,False
+La Niña,322,2.9931,2.6299,3.3639,0.0,,,La Niña,Ngô,|r|,10,enso_phase,False
+Trung tính,537,2.779,2.4745,3.0973,-0.2141,-0.6731,0.2432,La Niña,Ngô,|r|,10,enso_phase,False
+El Niño,308,2.5178,2.1685,2.8962,-0.4752,-0.9656,0.0284,La Niña,Ngô,|r|,10,enso_phase,False
+La Niña,322,2.9931,2.5896,3.4113,0.0,,,La Niña,Ngô,|r|,26,enso_phase,False
+Trung tính,537,2.779,2.4394,3.1666,-0.2141,-0.6847,0.2395,La Niña,Ngô,|r|,26,enso_phase,False
+El Niño,308,2.5178,2.1211,2.9148,-0.4752,-1.0473,0.0782,La Niña,Ngô,|r|,26,enso_phase,False
+La Niña,322,2.9931,2.5567,3.3915,0.0,,,La Niña,Ngô,|r|,52,enso_phase,False
+Trung tính,537,2.779,2.4032,3.2771,-0.2141,-0.645,0.2525,La Niña,Ngô,|r|,52,enso_phase,False
+El Niño,308,2.5178,2.1262,2.8683,-0.4752,-1.0011,0.0395,La Niña,Ngô,|r|,52,enso_phase,False
+"Ngoài vụ (T12–T3, T6, T8)",522,2.7436,2.4928,3.0232,0.0,,,"Ngoài vụ (T12–T3, T6, T8)",Ngô,|r|,10,season,False
+Gieo trồng (T4–T5),211,2.7764,2.4527,3.1105,0.0328,-0.3663,0.4497,"Ngoài vụ (T12–T3, T6, T8)",Ngô,|r|,10,season,False
+Thụ phấn (T7),121,3.5473,2.9078,4.2488,0.8036,0.1499,1.5415,"Ngoài vụ (T12–T3, T6, T8)",Ngô,|r|,10,season,True
+Thu hoạch (T9–T11),313,2.506,2.1578,2.8825,-0.2376,-0.654,0.2057,"Ngoài vụ (T12–T3, T6, T8)",Ngô,|r|,10,season,False

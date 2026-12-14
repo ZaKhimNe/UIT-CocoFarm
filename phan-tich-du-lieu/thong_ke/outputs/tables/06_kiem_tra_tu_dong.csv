@@ -1,0 +1,17 @@
+kiem_tra,ket_qua
+X hợp lệ theo feature_policy (coffee_daily),Đạt
+Không có target/eval_exclude trong X (coffee_daily),Đạt
+X hợp lệ theo feature_policy (coffee_weekly),Đạt
+Không có target/eval_exclude trong X (coffee_weekly),Đạt
+X hợp lệ theo feature_policy (corn_daily),Đạt
+Không có target/eval_exclude trong X (corn_daily),Đạt
+X hợp lệ theo feature_policy (corn_weekly),Đạt
+Không có target/eval_exclude trong X (corn_weekly),Đạt
+"Nhóm vol_regime/moisture không đổi khi bỏ dữ liệu tương lai (coffee_weekly, 5 mốc cắt)",Đạt
+"Nhóm vol_regime/moisture không đổi khi bỏ dữ liệu tương lai (corn_weekly, 5 mốc cắt)",Đạt
+"Nhóm vol_regime/moisture không đổi khi bỏ dữ liệu tương lai (corn_daily, 5 mốc cắt)",Đạt
+r_pct = 100 × return_future (coffee_daily),Đạt
+r_pct = 100 × return_future (coffee_weekly),Đạt
+r_pct = 100 × return_future (corn_daily),Đạt
+r_pct = 100 × return_future (corn_weekly),Đạt
+Bảng/hình được trích trong Findings Log tồn tại (38 tham chiếu),Đạt

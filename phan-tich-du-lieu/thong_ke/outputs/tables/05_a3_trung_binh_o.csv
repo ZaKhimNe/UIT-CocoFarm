@@ -1,0 +1,22 @@
+season,vol_regime,count,mean,sem,mat_hang
+Ngoài vụ (T12–T4),Cao,135,3.8104,0.3292,Cà phê
+Ngoài vụ (T12–T4),Thấp,173,2.95,0.1809,Cà phê
+Ngoài vụ (T12–T4),Trung bình,128,3.0694,0.2199,Cà phê
+Ra hoa (T9–T11),Cao,112,3.5969,0.2564,Cà phê
+Ra hoa (T9–T11),Thấp,79,3.2421,0.253,Cà phê
+Ra hoa (T9–T11),Trung bình,90,4.2451,0.3078,Cà phê
+Thu hoạch (T5–T8),Cao,145,3.7958,0.2333,Cà phê
+Thu hoạch (T5–T8),Thấp,120,3.2799,0.2299,Cà phê
+Thu hoạch (T5–T8),Trung bình,134,3.6643,0.322,Cà phê
+Gieo trồng (T4–T5),Cao,51,2.8951,0.3064,Ngô
+Gieo trồng (T4–T5),Thấp,81,2.2272,0.1839,Ngô
+Gieo trồng (T4–T5),Trung bình,69,3.3526,0.3239,Ngô
+"Ngoài vụ (T12–T3, T6, T8)",Cao,104,3.9138,0.3361,Ngô
+"Ngoài vụ (T12–T3, T6, T8)",Thấp,258,2.2951,0.1325,Ngô
+"Ngoài vụ (T12–T3, T6, T8)",Trung bình,138,2.7351,0.184,Ngô
+Thu hoạch (T9–T11),Cao,64,3.9453,0.4016,Ngô
+Thu hoạch (T9–T11),Thấp,137,1.8342,0.1369,Ngô
+Thu hoạch (T9–T11),Trung bình,98,2.5623,0.2296,Ngô
+Thụ phấn (T7),Cao,73,3.8589,0.4145,Ngô
+Thụ phấn (T7),Thấp,8,2.7931,0.685,Ngô
+Thụ phấn (T7),Trung bình,35,2.9707,0.4373,Ngô

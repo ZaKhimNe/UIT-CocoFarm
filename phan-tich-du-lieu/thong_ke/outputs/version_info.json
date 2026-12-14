@@ -1,0 +1,15 @@
+{
+  "git_commit": "84222915e67fadfe029626ccff41b9e2ae5f3a27",
+  "kaggle_dataset": "zakhim/coffee-and-corn-futures-multi-source-dataset (file do người dùng tải về; số Version chưa được cung cấp)",
+  "files_sha256": {
+    "coffee_daily": "8017cbac0c9db2c3f861bb52be1f234965ddf2f839a277c501614a1317e13237",
+    "coffee_weekly": "648a83a3758f511912e03e356333217ea2344e04ba80f099e93a89c9d3ae11cf",
+    "corn_daily": "b0bf6b8e22bc6015c77df2b23dfb6277788530b820dd46afaf7ea47c173665cf",
+    "corn_weekly": "c153914428d6f5a750ae164c99a144220a5a64969d275326849ea028f6e5e571"
+  },
+  "python": "3.13.18",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "statsmodels": "0.15.0"
+}

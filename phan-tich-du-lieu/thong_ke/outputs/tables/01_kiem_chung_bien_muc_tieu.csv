@@ -1,0 +1,5 @@
+dataset,h,so_dong_tinh_lai_duoc,max_sai_lech_return_future,target_binary_khop_nguong,nguong,ty_le_duong,target_reg_la_clip_30pct
+coffee_daily,7,5641,3.122502256758253e-16,True,0.025,0.3123229461756374,True
+coffee_weekly,1,1166,2.3592239273284576e-16,True,0.025,0.2699228791773779,True
+corn_daily,7,5648,5.375474371183131e-16,True,0.025,0.24862953138815208,True
+corn_weekly,1,1166,5.342948306008566e-16,True,0.015,0.31790916880891174,True
