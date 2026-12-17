@@ -1,19 +1,25 @@
 # %% [markdown]
-# # 08 — Dữ liệu cho dashboard Power BI
+# # 08 — Dữ liệu cho dashboard HTML
 #
-# Ghi 6 file CSV vào `outputs/dashboard/` để nạp vào Power BI Desktop (Get Data → Text/CSV).
-# Mọi bảng có cột `mat_hang` (Cà phê / Ngô) để nối một-nhiều với bảng `mat_hang`.
+# Ghi 9 file CSV vào `outputs/dashboard/` để dashboard HTML đọc (stevedang2805.github.io/cocofarm-dashboard).
+# Mọi bảng có cột `mat_hang` (Cà phê / Ngô) để lọc theo mặt hàng.
+# Notebook này đọc kết quả của notebook 09, nên `run_all.sh` chạy 09 trước 08.
 #
 # | File | Nguồn | Dùng ở trang |
 # |---|---|---|
 # | `mat_hang.csv` | 2 dòng: Cà phê, Ngô | Bảng chiều (slicer) |
-# | `tuan.csv` | `load(<crop>_weekly)` | Tổng quan (CH1) |
+# | `tuan.csv` | `load(<crop>_weekly)`, `pc.vol_regime`, `pc.need_weight` | Tổng quan (CH1), Theo nhóm (theo tháng) |
 # | `nhom.csv` | `02_nhom_season/vol_regime/enso_phase.csv` | So sánh nhóm (CH2–CH4) |
 # | `lien_he.csv` | `03_hai_bien_weekly.csv` | Yếu tố liên hệ (CH5) |
 # | `du_bao.csv`, `thang_do.csv` | `07_du_bao_test.csv`, `07_thang_do.csv` | Dự báo (CH6) |
+# | `score_w.csv` | `09_score_w.csv` | Dự báo (Score_w, R²_w) |
+# | `importance.csv`, `importance_nhom.csv` | `09_importance.csv`, `09_importance_nhom.csv` | Yếu tố |
+#
+# Cột thêm trong `tuan.csv`: `che_do_bien_dong` (Thấp / Trung bình / Cao theo tam phân vị mở rộng; để trống ở 51 tuần đầu
+# chưa đủ 52 tuần lịch sử), `px_z_1y`, `heat_days_30d`, `frost_risk_days_30d` (giá trị gốc của dataset) và `w` (trọng số
+# "tuần cần thiết" của notebook 09).
 #
 # Định dạng: UTF-8 có BOM (hiển thị đúng tiếng Việt), dấu chấm thập phân, ngày dạng YYYY-MM-DD.
-# Khi nạp vào Power BI trên máy cài tiếng Việt, chọn locale **English (United States)** để số thập phân được đọc đúng.
 
 # %%
 import sys
@@ -49,9 +55,16 @@ for crop, mh in CROPS.items():
         "bien_dong_20p": df["volatility_20d"] * 100,
         "r_pct": df["r_pct"],
         "absr_pct": df["absr_pct"],
+        "che_do_bien_dong": pc.vol_regime(df).astype(object).where(lambda s: s.notna(), None),
+        "px_z_1y": df["px_z_1y"],
+        "heat_days_30d": df["heat_days_30d"],
+        "frost_risk_days_30d": df["frost_risk_days_30d"],
+        "w": pc.need_weight(df)["w"],
     }))
 tuan = pd.concat(parts, ignore_index=True)
-assert tuan.notna().all().all() and (tuan.groupby("mat_hang").chi_so_gia.first().round(9) == 100).all()
+assert tuan.drop(columns="che_do_bien_dong").notna().all().all()
+assert (tuan.groupby("mat_hang").chi_so_gia.first().round(9) == 100).all()
+assert tuan.groupby("mat_hang").che_do_bien_dong.apply(lambda s: s.isna().sum()).eq(51).all()   # 51 tuần đầu chưa xếp nhóm
 info.append(write(tuan, "tuan"))
 
 nhom = pd.concat([pd.read_csv(pc.TAB / f"02_nhom_{g}.csv") for g in ["season", "vol_regime", "enso_phase"]], ignore_index=True)
@@ -65,10 +78,16 @@ info.append(write(lien_he, "lien_he"))
 
 info.append(write(pd.read_csv(pc.TAB / "07_du_bao_test.csv"), "du_bao"))
 info.append(write(pd.read_csv(pc.TAB / "07_thang_do.csv"), "thang_do"))
+
+# Kết quả notebook 09: thang đo có trọng số và biến quan trọng
+for src, name in [("09_score_w", "score_w"), ("09_importance", "importance"), ("09_importance_nhom", "importance_nhom")]:
+    d = pd.read_csv(pc.TAB / f"{src}.csv")
+    assert set(d.mat_hang) == set(CROPS.values()), src
+    info.append(write(d, name))
 pd.DataFrame(info)
 
 # %% [markdown]
-# ## Số liệu tham chiếu cho mục 4.8 (Key Result) — đọc được trên dashboard (ghi vào `outputs/tables/`, không nạp vào Power BI)
+# ## Số liệu tham chiếu cho mục 4.8 (Key Result) — đọc được trên dashboard (ghi vào `outputs/tables/`, không phải file của dashboard)
 
 # %%
 n = nhom.set_index(["mat_hang", "cach_gom", "bien", "nhom"])

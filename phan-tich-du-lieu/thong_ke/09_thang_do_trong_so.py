@@ -60,13 +60,9 @@ def prepare(crop):
 
 
 def make_weights(df, crop):
-    """w chỉ dùng tháng của tuần t và chế độ biến động tại t (tam phân vị mở rộng, không nhìn tương lai)."""
-    month = df["Date"].dt.month
-    mua_vu = month.between(6, 11) if crop == "coffee" else month.eq(7)
-    bien_dong_cao = pc.vol_regime(df).astype(str).eq("Cao")
-    w = np.where(mua_vu, 2, 1) * np.where(bien_dong_cao, 2, 1)
-    return pd.DataFrame({"mua_vu_rui_ro": mua_vu.values, "bien_dong_cao": bien_dong_cao.values, "w": w.astype(float)},
-                        index=df.index)
+    """w chỉ dùng tháng của tuần t và chế độ biến động tại t. Hàm dùng chung ở pda_common (notebook 08 cũng xuất cột w)."""
+    assert df.attrs["crop"] == crop
+    return pc.need_weight(df)
 
 
 prep = {}
@@ -207,6 +203,100 @@ for crop, P in prep.items():
             out["Hồi quy có trọng số"] = reg_w.predict(X[~tr])
         pred_rows.append(out)
 
+# %% [markdown]
+# ## 4b. LSTM có trọng số (target |r|)
+#
+# Giữ nguyên cấu hình LSTM của notebook 07 (chuỗi 8 tuần, 16 đơn vị, dropout 0,2, Adam lr 1e-3, weight decay 1e-4,
+# batch 32, tối đa 400 epoch, dừng sớm patience 25 theo loss validation trên 15% cuối train, cùng seed). Thay đổi duy nhất:
+# sai số bình phương của từng tuần được nhân với `sqrt(w + 1)` trong hàm loss, ở cả lúc train và lúc tính loss validation
+# để dừng sớm. Kiểm tra trước: chạy cùng hàm với mọi trọng số = 1 phải ra đúng dự báo LSTM của `07_du_bao_test.csv`.
+
+# %%
+try:
+    import torch
+    HAS_TORCH = True
+except ImportError:
+    HAS_TORCH = False
+    print("Không có PyTorch → bỏ qua LSTM có trọng số. Cài bằng: pip install torch")
+
+SEQ = 8
+
+
+def run_lstm(df, X, tr, sample_w=None, seed=pc.SEED):
+    """Bản sao run_lstm của notebook 07, thêm sample_w: trọng số từng tuần nhân vào sai số bình phương trong loss."""
+    torch.manual_seed(seed); np.random.seed(seed)
+    torch.set_num_threads(1)
+    Xv, y = X.values.astype(np.float32), df["absr_pct"].values.astype(np.float32)
+    sw = np.ones(len(y), dtype=np.float32) if sample_w is None else np.asarray(sample_w, dtype=np.float32)
+    n_tr = int(tr.sum())
+    ym, ys = y[:n_tr].mean(), y[:n_tr].std()
+    yz = (y - ym) / ys
+    idx = np.arange(SEQ - 1, len(y))
+    seqs = np.stack([Xv[i - SEQ + 1:i + 1] for i in idx])
+    tr_idx = idx[idx < n_tr]
+    n_val = int(round(len(tr_idx) * VAL_FRAC))
+    fit_i, val_i, te_i = tr_idx[:-n_val], tr_idx[-n_val:], idx[idx >= n_tr]
+    pos = {t: k for k, t in enumerate(idx)}
+    T = lambda ii: torch.tensor(seqs[[pos[i] for i in ii]])
+    Xf, Xva, Xte = T(fit_i), T(val_i), T(te_i)
+    yf, yva = torch.tensor(yz[fit_i]), torch.tensor(yz[val_i])
+    wf, wva = torch.tensor(sw[fit_i]), torch.tensor(sw[val_i])
+
+    class Net(torch.nn.Module):
+        def __init__(self, d):
+            super().__init__()
+            self.lstm = torch.nn.LSTM(d, 16, batch_first=True)
+            self.drop = torch.nn.Dropout(0.2)
+            self.out = torch.nn.Linear(16, 1)
+        def forward(self, x):
+            h, _ = self.lstm(x)
+            return self.out(self.drop(h[:, -1])).squeeze(-1)
+
+    def loss_fn(pred, target, weight):
+        return (weight * (pred - target) ** 2).mean()
+
+    net = Net(Xv.shape[1])
+    opt = torch.optim.Adam(net.parameters(), lr=1e-3, weight_decay=1e-4)
+    best, best_state, wait, hist = np.inf, None, 0, []
+    g = torch.Generator().manual_seed(seed)
+    for ep in range(400):
+        net.train()
+        perm = torch.randperm(len(Xf), generator=g)
+        for b in range(0, len(Xf), 32):
+            bi = perm[b:b + 32]
+            opt.zero_grad(); loss = loss_fn(net(Xf[bi]), yf[bi], wf[bi]); loss.backward(); opt.step()
+        net.eval()
+        with torch.no_grad():
+            vl = loss_fn(net(Xva), yva, wva).item()
+        hist.append(vl)
+        if vl < best - 1e-5:
+            best, best_state, wait = vl, {k: v.clone() for k, v in net.state_dict().items()}, 0
+        else:
+            wait += 1
+            if wait >= 25:
+                break
+    net.load_state_dict(best_state); net.eval()
+    with torch.no_grad():
+        p = net(Xte).numpy() * ys + ym
+    return p, {"so_epoch": len(hist), "epoch_tot_nhat": int(np.argmin(hist)) + 1, "val_loss_chuan_hoa": best}
+
+
+lstm_w_info = {}
+if HAS_TORCH and "LSTM" in MODELS_07:
+    for out in pred_rows:
+        if out["target"].iloc[0] != "absr_pct":
+            continue
+        crop = [c for c in CROPS if CROPS[c] == out["mat_hang"].iloc[0]][0]
+        P = prep[crop]
+        p1, _ = run_lstm(P["df"], P["X"], P["tr"])                      # kiểm tra: w = 1 → đúng LSTM của 07
+        assert np.allclose(p1, out["LSTM"].values, atol=1e-4), "LSTM với w = 1 không khớp notebook 07"
+        pw, info = run_lstm(P["df"], P["X"], P["tr"], sample_w=np.sqrt(P["W"]["w"].values + 1))
+        out["LSTM có trọng số"] = pw
+        lstm_w_info[CROPS[crop]] = info
+    print("Kiểm tra đạt: LSTM với mọi trọng số = 1 khớp dự báo LSTM của notebook 07.")
+pd.DataFrame(lstm_w_info)
+
+# %%
 shrink = pd.DataFrame(shrink_rows)
 shrink["k_chon"] = shrink.apply(lambda r: r["k"] == prep[[c for c in CROPS if CROPS[c] == r["mat_hang"]][0]]["k"], axis=1)
 pc.save_table(shrink, "09_shrinkage")
@@ -234,6 +324,7 @@ for out in pred_rows:
                            "R2_khong_trong_so": r2_w(y, yh, one, base),
                            "R2_w": r2_w(y, yh, w, base),
                            "R2_w_theo_y": r2_w(y, yh, w_y, base),
+                           "MAE": float(np.mean(np.abs(y - yh))), "RMSE": float(np.sqrt(np.mean((y - yh) ** 2))),
                            "moc_mau_so": base,
                            "k_shrinkage": P["k"] if mo == "Hồi quy + shrinkage" else np.nan,
                            "n_test": len(y)})
@@ -256,9 +347,9 @@ rank[["target", "mat_hang", "mo_hinh", "score_khong_trong_so", "score_w", "score
 #
 # Mô hình được giải thích: **Hồi quy có trọng số** (fit trên toàn bộ train), chọn trước khi xem kết quả test.
 # Với mỗi biến trong 19 biến `SELECTED_X`: xáo trộn cột đó trên các tuần test 30 lần (seed cố định), tính lại Score_w,
-# lấy mức giảm trung bình so với Score_w gốc. Score_w bị cắt về 0, nên:
-# * khi Score_w gốc > 0: xếp hạng theo mức giảm Score_w, hòa thì theo mức giảm R²_w (không cắt);
-# * khi Score_w gốc = 0 (mô hình không hơn mốc): mức giảm Score_w không phân biệt được biến, xếp hạng theo mức giảm R²_w.
+# lấy mức giảm trung bình so với Score_w gốc. Score_w bị cắt về 0 và lấy căn, nên khi Score_w gốc = 0 mọi mức giảm Score_w
+# đều ≤ 0, còn khi Score_w gốc > 0 nhiều biến cùng làm Score_w về 0 (hòa nhau). Vì vậy cột `hang` (và hạng trong từng nửa test)
+# **xếp theo mức giảm R²_w** (không cắt) cho cả 4 khung; mức giảm Score_w vẫn được ghi để đối chiếu.
 #
 # Theo nhóm biến (6 nhóm): xáo trộn **cùng một hoán vị** cho mọi cột của nhóm, giữ quan hệ giữa các biến trong nhóm.
 # Độ ổn định: tách test thành hai nửa theo thời gian, tính lại importance trong từng nửa.
@@ -282,9 +373,8 @@ def perm_importance(model, Xte, y, w, base, items, rng, n_rep=N_REP):
                      "giam_score_w": np.mean(ds), "giam_score_w_sd": np.std(ds, ddof=1),
                      "giam_R2_w": np.mean(dr), "giam_R2_w_sd": np.std(dr, ddof=1)})
     out = pd.DataFrame(rows)
-    # Score_w gốc = 0 thì mọi mức giảm Score_w đều ≤ 0 và không phân biệt được biến → xếp theo mức giảm R²_w
-    keys = ["giam_score_w", "giam_R2_w"] if s0 > 0 else ["giam_R2_w"]
-    order = out.sort_values(keys, ascending=False).index
+    # Xếp hạng theo mức giảm R²_w (không cắt) cho mọi khung, để 4 khung so được với nhau
+    order = out.sort_values("giam_R2_w", ascending=False).index
     out.loc[order, "hang"] = np.arange(1, len(out) + 1)
     out["hang"] = out["hang"].astype(int)
     return out
@@ -350,12 +440,11 @@ for r_i, target in enumerate(TARGETS):
         ax = axes[r_i, c_i]
         d = imp[(imp.target == TARGETS[target]) & (imp.mat_hang == CROPS[crop])].sort_values("hang", ascending=False)
         s0 = d["score_w_goc"].iloc[0]
-        use = "giam_score_w" if s0 > 0 else "giam_R2_w"
+        use = "giam_R2_w"
         colors = [COL[crop] if t else "#C9CED3" for t in d["top5_ca_hai_nua"]]
         ax.barh(d["mo_ta"], d[use], xerr=d[f"{use}_sd"], color=colors, error_kw={"elinewidth": 0.8, "ecolor": "#555"})
         ax.axvline(0, color="#333", lw=0.8)
-        lab = "Mức giảm Score_w" if use == "giam_score_w" else "Mức giảm R²_w (Score_w gốc = 0)"
-        ax.set_xlabel(lab)
+        ax.set_xlabel("Mức giảm R²_w khi xáo trộn biến")
         ax.set_title(f"{CROPS[crop]} – target {TARGETS[target]} (Score_w gốc {s0:.3f})")
         ax.tick_params(axis="y", labelsize=8)
 fig.suptitle("Hình 20. Permutation importance trên test của hồi quy có trọng số (30 lần xáo trộn mỗi biến)", y=1.0)
@@ -402,15 +491,15 @@ if len(sp):
 #
 # **3. Có trọng số rồi thì thứ hạng các mô hình có đổi không? Mô hình nào được lợi?**
 # Với trọng số chính (w = 1/2/4), **thứ hạng không đổi** ở cả hai mặt hàng (xếp theo R²_w không cắt):
-# ngô: shrinkage > hồi quy có trọng số > hồi quy tuyến tính > đường trung bình > LSTM > naive;
-# cà phê: shrinkage > đường trung bình > hồi quy có trọng số > hồi quy tuyến tính > LSTM > naive.
+# ngô: shrinkage > hồi quy có trọng số > hồi quy tuyến tính > đường trung bình > LSTM có trọng số > LSTM > naive;
+# cà phê: shrinkage > đường trung bình > hồi quy có trọng số > hồi quy tuyến tính > LSTM có trọng số > LSTM > naive.
 # Nhưng **khoảng cách đổi**: hồi quy tuyến tính của ngô có R² 0,044 khi không trọng số, chỉ còn R²_w 0,004 (Score_w
 # 0,209 → 0,061). Tức lợi thế của nó so với đường trung bình chủ yếu nằm ở các tuần bình thường, gần như mất ở các tuần
 # rủi ro. Hồi quy train với `sqrt(w + 1)` được lợi (ngô R²_w 0,014, Score_w 0,119), shrinkage được lợi nhiều nhất (ngô Score_w
-# 0,187; cà phê là mô hình duy nhất có Score_w > 0, bằng 0,113). LSTM và naive vẫn kém đường trung bình.
+# 0,187; cà phê là mô hình duy nhất có Score_w > 0, bằng 0,113). Hai LSTM và naive vẫn kém đường trung bình.
 # Với w = |r| thật, thứ hạng **có đổi**: hồi quy có trọng số lên đầu ở cả hai mặt hàng, hồi quy tuyến tính thứ 2, shrinkage
-# xuống thứ 3; ở cà phê đường trung bình tụt từ hạng 2 xuống hạng 5. Mô hình dao động nhiều hơn (dự báo |r| cao hơn khi thị
-# trường đang biến động) được lợi khi chấm theo đúng các tuần biến động mạnh.
+# xuống thứ 3; ở cà phê đường trung bình tụt từ hạng 2 xuống hạng 6 (sau cả hai LSTM). Mô hình dao động nhiều hơn (dự báo |r|
+# cao hơn khi thị trường đang biến động) được lợi khi chấm theo đúng các tuần biến động mạnh.
 #
 # **4. Shrinkage làm Score_w tăng hay giảm? k được chọn bằng bao nhiêu?**
 # **Tăng.** k chọn trên 15% cuối của train (122 tuần, từ 09/10/2017): **k = 0,7 cho cà phê, k = 0,8 cho ngô**. Trên test,
@@ -421,11 +510,11 @@ if len(sp):
 # phóng to các khác biệt nhỏ gần 0. Không nên trình bày là "dự báo tốt".
 #
 # **5. Top 3 biến quan trọng của mỗi mặt hàng là gì? Có khớp với Bảng 7 trong báo cáo không?**
-# Target |r| (mô hình hồi quy có trọng số):
-# * **Ngô** (Score_w gốc 0,119): Z-score giá 1 năm (`px_z_1y`), số ngày Tmax ≥ 32°C (`heat_days_30d`), số ngày Tmin ≤ 6°C
-#   (`frost_risk_days_30d`). Cả ba nằm trong top 5 ở cả hai nửa test. Xáo trộn một trong ba biến này làm Score_w về 0.
-# * **Cà phê** (Score_w gốc = 0, nên xếp theo mức giảm R²_w): lợi suất 2 tuần qua (`ret_2w`), `heat_days_30d`,
-#   dị thường cân bằng nước 90 ngày. Chỉ `ret_2w` và `heat_days_30d` ổn định ở cả hai nửa.
+# Target |r| (mô hình hồi quy có trọng số, xếp theo mức giảm R²_w):
+# * **Ngô** (Score_w gốc 0,119): Z-score giá 1 năm (`px_z_1y`), số ngày Tmin ≤ 6°C (`frost_risk_days_30d`), số ngày
+#   Tmax ≥ 32°C (`heat_days_30d`). Cả ba nằm trong top 5 ở cả hai nửa test. Xáo trộn một trong ba biến này làm Score_w về 0.
+# * **Cà phê** (Score_w gốc = 0): lợi suất 2 tuần qua (`ret_2w`), `heat_days_30d`, dị thường cân bằng nước 90 ngày.
+#   Chỉ `ret_2w` và `heat_days_30d` ổn định ở cả hai nửa.
 #
 # So với Bảng 7: **khớp một phần**. `px_z_1y` và `frost_risk_days_30d` của ngô, `ret_2w` của cà phê đều là cặp có ý nghĩa
 # trong Bảng 7. Khác biệt:
@@ -439,3 +528,11 @@ if len(sp):
 # Target r: mọi mô hình đều kém dự báo 0 (Score_w = 0), nên importance chỉ cho biết mô hình **dựa vào** biến nào, không phải
 # biến nào **dự báo được** hướng giá. Riêng ngô, `enso_oni` đứng đầu và ổn định ở hai nửa, khớp với cặp r duy nhất có ý nghĩa
 # trong Bảng 7 (ENSO → r ngô, ρ = −0,12).
+#
+# **6. LSTM có trọng số có thắng đường trung bình không? So với hồi quy có trọng số thì sao?**
+# **Không thắng.** Nhân sai số với `sqrt(w + 1)` trong loss làm LSTM nhích lên một chút nhưng vẫn kém đường trung bình ở
+# mọi cách chấm: R²_w −0,056 (cà phê, LSTM thường −0,057) và −0,073 (ngô, LSTM thường −0,101); Score_w = 0 ở cả hai mặt hàng.
+# So với **hồi quy có trọng số** thì kém rõ: R²_w của hồi quy có trọng số là −0,001 (cà phê) và +0,014 (ngô); MAE của LSTM
+# có trọng số 2,571 / 1,764 so với 2,518 / 1,674. Chỉ khi chấm theo |r| thật, LSTM có trọng số của cà phê mới hơn đường trung
+# bình (R²_w theo y 0,015) nhưng vẫn thua hồi quy có trọng số (0,051). Với ~700 tuần train, LSTM 16 đơn vị không học thêm được
+# gì mà hồi quy tuyến tính chưa có; trọng số không thay đổi kết luận của notebook 07.

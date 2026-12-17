@@ -14,7 +14,7 @@ Phần bổ sung cho repository UIT-CocoFarm. **Không sửa** pipeline, noteboo
 | `05_anova.ipynb` | A1 (mùa vụ), A2 (ENSO), A3 (mùa vụ × chế độ biến động): F, Welch, Kruskal–Wallis, biến giả + HAC (chính), block bootstrap, Games–Howell, độ nhạy, phân tích theo đợt ENSO |
 | `06_findings_log_va_kiem_toan.ipynb` | Findings Log hợp nhất, kiểm tra tự động (rò rỉ, point-in-time, tham chiếu file), kiểm toán chất lượng, ma trận hoàn thành |
 | `07_mo_hinh_du_bao.ipynb` | Dự báo \|r\| tuần tới: đường trung bình, naive, hồi quy tuyến tính, LSTM (bỏ qua nếu không có PyTorch); MAE, RMSE, R² ngoài mẫu; H19; trả lời 6 câu về thang đo |
-| `08_du_lieu_dashboard.ipynb` | Xuất 6 CSV cho dashboard Power BI vào `outputs/dashboard/` |
+| `08_du_lieu_dashboard.ipynb` | Xuất 9 CSV cho dashboard HTML vào `outputs/dashboard/` (đọc kết quả của 09, nên chạy sau 09) |
 | `09_thang_do_trong_so.ipynb` | Thang đo có trọng số Score_w (theo metric Kaggle ts-forecasting), hồi quy có trọng số, shrinkage, permutation importance theo biến/nhóm biến/hai nửa test; H20 |
 | `*.py` cùng tên | Mã nguồn dạng text của notebook (jupytext percent format), dễ đọc diff |
 | `build_report.py` + `bao_cao_template.md` | Sinh `../bao_cao/bao_cao_phan_tich_thong_ke.md`; mọi con số đọc từ `outputs/` |

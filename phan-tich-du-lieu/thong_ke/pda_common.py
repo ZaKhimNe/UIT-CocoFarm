@@ -186,6 +186,18 @@ def vol_regime(df: pd.DataFrame) -> pd.Series:
     return expanding_tercile(df["volatility_20d"], mp).rename("vol_regime")
 
 
+def need_weight(df: pd.DataFrame) -> pd.DataFrame:
+    """Trọng số "tuần cần thiết" của notebook 09 (chỉ dùng thông tin có tại tuần t).
+    w × 2 nếu tháng của tuần t thuộc giai đoạn rủi ro mùa vụ (ngô: T7; cà phê: T6–T11),
+    w × 2 nếu tuần đang ở chế độ biến động Cao (vol_regime). w ∈ {1, 2, 4}."""
+    month = df["Date"].dt.month
+    mua_vu = month.between(6, 11) if df.attrs["crop"] == "coffee" else month.eq(7)
+    cao = vol_regime(df).astype(str).eq("Cao")
+    w = np.where(mua_vu, 2, 1) * np.where(cao, 2, 1)
+    return pd.DataFrame({"mua_vu_rui_ro": mua_vu.values, "bien_dong_cao": cao.values, "w": w.astype(float)},
+                        index=df.index)
+
+
 def enso_phase(df: pd.DataFrame, thr: float = 0.5) -> pd.Series:
     """Pha ENSO theo ngưỡng chuẩn NOAA: ONI ≥ +0.5 El Niño, ≤ −0.5 La Niña (enso_oni đã gắn ngày khả dụng)."""
     g = np.select([df["enso_oni"] >= thr, df["enso_oni"] <= -thr], ["El Niño", "La Niña"], "Trung tính")

@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf outputs
-for nb in 01_audit_du_lieu 02_muc_tieu_va_so_sanh_nhom 03_phan_tich_hai_bien 04_phan_tich_nhieu_bien 05_anova 06_findings_log_va_kiem_toan 07_mo_hinh_du_bao 08_du_lieu_dashboard 09_thang_do_trong_so; do
+for nb in 01_audit_du_lieu 02_muc_tieu_va_so_sanh_nhom 03_phan_tich_hai_bien 04_phan_tich_nhieu_bien 05_anova 06_findings_log_va_kiem_toan 07_mo_hinh_du_bao 09_thang_do_trong_so 08_du_lieu_dashboard; do
   echo ">> $nb"
   jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 "$nb.ipynb"
 done

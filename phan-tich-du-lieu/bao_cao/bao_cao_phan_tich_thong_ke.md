@@ -1,7 +1,7 @@
 # BÁO CÁO PHÂN TÍCH THỐNG KÊ — GIÁ HỢP ĐỒNG TƯƠNG LAI CÀ PHÊ VÀ NGÔ (2004–2026)
 
 *Phần Nhiệm vụ 1–3 của đồ án môn Phân tích dữ liệu. Dữ liệu: Kaggle `zakhim/coffee-and-corn-futures-multi-source-dataset`;
-mã nguồn: GitHub `ZaKhimNe/UIT-CocoFarm` (commit `8422291`). Toàn bộ số liệu trong báo cáo được sinh tự động bởi
+mã nguồn: GitHub `ZaKhimNe/UIT-CocoFarm` (commit `e0ad7e1`). Toàn bộ số liệu trong báo cáo được sinh tự động bởi
 `phan-tich-du-lieu/thong_ke/build_report.py` từ output của các notebook `01`–`06`; bảng/hình được tham chiếu theo tên file
 trong `phan-tich-du-lieu/thong_ke/outputs/`.*
 
