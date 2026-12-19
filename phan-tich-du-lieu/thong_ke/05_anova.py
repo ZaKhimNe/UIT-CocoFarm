@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 05 — ANOVA và kiểm định giả thuyết
 #
-# **Ba bài toán (gắn với CH2–CH4):**
+# **Ba bài toán (gắn với CH2a–CH2c):**
 #
 # | Bài | Biến phụ thuộc | Nhân tố | Mặt hàng | Ý nghĩa thực tiễn |
 # |---|---|---|---|---|
@@ -404,7 +404,7 @@ for _, r in concl.iterrows():
         conf = "Cao" if n_sig >= max(2, int(np.ceil(0.75 * n_all))) else "Trung bình"
     else:
         conf = "Cao (đối với kết luận không có bằng chứng)" if (r.p > 0.2 and n_sig == 0) else "Thấp–trung bình (bằng chứng yếu/không ổn định)"
-    findings.append(dict(ID="", cau_hoi={"A1": "CH2", "A2": "CH4", "A3": "CH3"}[r.Bai],
+    findings.append(dict(ID="", cau_hoi={"A1": "CH2a", "A2": "CH2c", "A3": "CH2b"}[r.Bai],
                          bien_nhom=f"{r.Bai}: {r.Bien_phu_thuoc} ~ {r.Nhan_to} ({r.Mat_hang})",
                          phat_hien=f"{r.Ket_luan}; {r.Hieu_ung}; trung bình nhóm: {means}." + sens_txt,
                          bang_chung="tables/05_bang_ket_qua_anova.csv; 05_do_nhay_p_HAC.csv; 05_a3_do_nhay.csv; 05_hau_kiem.csv",
@@ -412,7 +412,7 @@ for _, r in concl.iterrows():
                          do_tin_cay=conf, han_che="Dữ liệu quan sát; nhóm không ngẫu nhiên; HAC dựa trên tiệm cận", buoc_tiep="—",
                          du_lieu="weekly", n=str(r.N)))
 et = ep_test.set_index("mat_hang")
-findings.append(dict(ID="", cau_hoi="CH4", bien_nhom="ENSO theo từng đợt (ngô, r)",
+findings.append(dict(ID="", cau_hoi="CH2c", bien_nhom="ENSO theo từng đợt (ngô, r)",
                      phat_hien=f"{et.loc['Ngô','so_dot_LaNina_r_duong']}/{et.loc['Ngô','so_dot_LaNina']} đợt La Niña có r trung bình dương; "
                                f"{et.loc['Ngô','so_dot_ElNino_r_am']}/{et.loc['Ngô','so_dot_ElNino']} đợt El Niño có r trung bình âm; "
                                f"Mann–Whitney giữa các đợt p = {et.loc['Ngô','MannWhitney_p_LaNina_vs_ElNino']:.3g}; "

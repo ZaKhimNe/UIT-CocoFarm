@@ -26,8 +26,8 @@ ${tab_obj}
 
 ${tab_hyp}
 
-Các câu hỏi được phân loại: CH1 là câu hỏi mô tả; CH2–CH4 là câu hỏi so sánh nhóm và kiểm định giả thuyết; CH5 là câu hỏi liên hệ
-giữa các biến.
+Các câu hỏi được đánh số như báo cáo Word: CH1 là câu hỏi mô tả; CH2 (gồm CH2a mùa vụ, CH2b chế độ biến động, CH2c ENSO và độ ẩm)
+là câu hỏi so sánh nhóm và kiểm định giả thuyết; CH3 là câu hỏi liên hệ giữa các biến; CH4 là câu hỏi dự báo |r| (mục 8).
 
 ### 1.3. Phạm vi và giới hạn
 
@@ -460,14 +460,15 @@ năm (đã kiểm tra bằng FE tháng); lựa chọn biến dựa trên tri th�
 
 - **CH1:** Lợi suất tuần của cả hai mặt hàng có trung bình không khác 0, đuôi dày; cà phê biến động hơn ngô khoảng 1,2 lần, và biến động
   thay đổi mạnh theo năm.
-- **CH2:** Không có bằng chứng vững (sau HAC + FDR) rằng lợi suất hoặc độ lớn biến động khác nhau giữa các giai đoạn mùa vụ. Dấu hiệu |r|
+- **CH2a:** Không có bằng chứng vững (sau HAC + FDR) rằng lợi suất hoặc độ lớn biến động khác nhau giữa các giai đoạn mùa vụ. Dấu hiệu |r|
   cao hơn ở giai đoạn thụ phấn của ngô xuất hiện ở so sánh cặp nhưng không ổn định qua các mẫu phụ.
-- **CH3:** Biến động tụ cụm: ở ngô, |r| tuần kế tiếp khác nhau rõ giữa các chế độ biến động hiện tại, bền với mọi mẫu phụ; ở cà phê, hiệu
+- **CH2b:** Biến động tụ cụm: ở ngô, |r| tuần kế tiếp khác nhau rõ giữa các chế độ biến động hiện tại, bền với mọi mẫu phụ; ở cà phê, hiệu
   ứng yếu: CI cặp Cao–Thấp loại trừ 0 (Bảng 10) nhưng kiểm định tổng thể HAC không có ý nghĩa ở mẫu chính. Không có bằng chứng tương tác với mùa vụ sau hiệu chỉnh.
-- **CH4:** Lợi suất ngô khác nhau giữa các pha ENSO (La Niña cao hơn El Niño), bền với HAC lag dài, block bootstrap 52 tuần, mẫu daily,
+- **CH2c:** Lợi suất ngô khác nhau giữa các pha ENSO (La Niña cao hơn El Niño), bền với HAC lag dài, block bootstrap 52 tuần, mẫu daily,
   mẫu đã lọc `eval_exclude` và phân tích theo đợt; riêng nửa đầu mẫu chưa đạt ý nghĩa (Bảng 25). Cỡ hiệu ứng nhỏ và số đợt ít. Không có bằng chứng vững cho cà phê. Độ ẩm vùng trồng không cho khác biệt có ý nghĩa.
-- **CH5:** Các yếu tố tại t hầu như không liên hệ với hướng giá tuần sau; liên hệ với độ lớn biến động rõ hơn. Phần lớn kết luận hai biến được
+- **CH3:** Các yếu tố tại t hầu như không liên hệ với hướng giá tuần sau; liên hệ với độ lớn biến động rõ hơn. Phần lớn kết luận hai biến được
   giữ khi kiểm soát đa biến, trừ một số liên hệ của cà phê.
+- **CH4:** ${ch4_ket_luan}
 
 **Giá trị của phân tích.** Kết quả cho thấy trọng tâm hợp lý của đồ án là **mô tả và giải thích rủi ro (biến động)**, chứ không phải dự
 báo hướng giá ngắn hạn. Đồng thời, bộ quy trình kiểm định (HAC, bootstrap theo khối, FDR, phân tích độ nhạy) có thể áp dụng lại cho dữ

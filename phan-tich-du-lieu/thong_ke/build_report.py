@@ -217,6 +217,19 @@ for k, mh in CR.items():
     for i in range(3):
         V[f"v{i + 1}_{k}"] = f"{v.mo_ta.iloc[i]} (`{v.bien.iloc[i]}`, {num(v.giam_R2_w.iloc[i], 3)})"
     V[f"top5_hai_nua_{k}"] = int(v.top5_ca_hai_nua.head(3).astype(str).eq("True").sum())
+# Kết luận CH4: mô hình "đạt quy tắc" = MAE và RMSE thấp hơn cả hai mô hình chuẩn và R² ngoài mẫu > 0 (như báo cáo Word)
+parts = []
+for k, mh in CR.items():
+    s_ = sa[sa.mat_hang == mh]
+    chuan = s_[s_.mo_hinh.isin(["Đường trung bình", "Naive"])]
+    dat = s_[(s_.MAE < chuan.MAE.min()) & (s_.RMSE < chuan.RMSE.min()) & (s_.R2_khong_trong_so > 0)]
+    if len(dat):
+        b_ = dat.loc[dat.R2_khong_trong_so.idxmax()]
+        parts.append(f"{mh}: {len(dat)} mô hình đạt quy tắc, tốt nhất {b_.mo_hinh.lower()} (R² ngoài mẫu {num(b_.R2_khong_trong_so, 3)})")
+    else:
+        parts.append(f"{mh}: không mô hình nào đạt quy tắc (MAE và RMSE thấp hơn hai mô hình chuẩn, R² ngoài mẫu > 0)")
+V["ch4_ket_luan"] = ("Dự báo |r| tuần kế tiếp: " + "; ".join(parts) +
+                     ". LSTM, kể cả bản có trọng số, không tốt hơn đường trung bình. Mức cải thiện nhỏ, chưa có khoảng tin cậy.")
 V["tab_imp_nhom"] = md(imp_n[imp_n.target == "|r|"][["mat_hang", "hang", "nhom_bien", "so_bien", "giam_R2_w", "giam_R2_w_sd"]].rename(columns={
     "mat_hang": "Mặt hàng", "hang": "Hạng", "nhom_bien": "Nhóm biến", "so_bien": "Số biến", "giam_R2_w": "Mức giảm R²_w",
     "giam_R2_w_sd": "Độ lệch chuẩn (30 lần)"}), floatfmt=".3f")

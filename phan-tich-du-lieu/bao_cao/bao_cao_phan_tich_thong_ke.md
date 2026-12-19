@@ -1,7 +1,7 @@
 # BÁO CÁO PHÂN TÍCH THỐNG KÊ — GIÁ HỢP ĐỒNG TƯƠNG LAI CÀ PHÊ VÀ NGÔ (2004–2026)
 
 *Phần Nhiệm vụ 1–3 của đồ án môn Phân tích dữ liệu. Dữ liệu: Kaggle `zakhim/coffee-and-corn-futures-multi-source-dataset`;
-mã nguồn: GitHub `ZaKhimNe/UIT-CocoFarm` (commit `e0ad7e1`). Toàn bộ số liệu trong báo cáo được sinh tự động bởi
+mã nguồn: GitHub `ZaKhimNe/UIT-CocoFarm` (commit `b59f8b2`). Toàn bộ số liệu trong báo cáo được sinh tự động bởi
 `phan-tich-du-lieu/thong_ke/build_report.py` từ output của các notebook `01`–`09`; bảng/hình được tham chiếu theo tên file
 trong `phan-tich-du-lieu/thong_ke/outputs/`.*
 
@@ -23,10 +23,11 @@ với lợi suất và biến động của tuần kế tiếp, có kiểm soát
 | ID   | Mục tiêu                                                                                 | Câu hỏi nghiên cứu                                                                                                                                                         | Biến                                                                             | Phương pháp                                                                                                                             | Đầu ra                                                 |
 |:-----|:-----------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------|
 | MT1  | Mô tả và so sánh phân phối lợi suất tuần, độ lớn biến động của cà phê và ngô (2004–2026) | CH1 (mô tả): Lợi suất tuần của hai mặt hàng khác nhau thế nào về trung bình, độ phân tán, độ lệch, đuôi, mức tụ cụm và theo thời kỳ?                                       | r, |r|, volatility_20d (weekly; daily để đối chiếu)                              | Thống kê mô tả; CI trung bình HAC; tỷ số độ lệch chuẩn với CI block bootstrap; ACF                                                      | Bảng 02_mo_ta_*; H03–H05                               |
-| MT2  | So sánh lợi suất và biến động giữa các giai đoạn mùa vụ                                  | CH2 (so sánh nhóm, kiểm định): r và |r| tuần kế tiếp có khác nhau giữa các giai đoạn mùa vụ không?                                                                         | season (cal_is_*), r, |r|                                                        | Mô tả theo nhóm + CI block bootstrap; Welch ANOVA, Kruskal–Wallis, hồi quy biến giả HAC (NB05)                                          | Bảng 02_nhom_season; H06; ANOVA A1                     |
-| MT3  | Đánh giá tính tụ cụm của biến động qua chế độ biến động hiện tại                         | CH3 (so sánh nhóm, liên hệ): |r| và tỷ lệ tăng mạnh của tuần kế tiếp có khác nhau theo chế độ biến động tại t không? Có tương tác với mùa vụ không?                        | vol_regime (tercile mở rộng của volatility_20d), |r|, target_binary              | So sánh nhóm; Chi-square + Cramér's V; two-way ANOVA (season × vol_regime) với HAC (NB05)                                               | Bảng 02_nhom_vol_regime; H07; ANOVA A3                 |
-| MT4  | So sánh theo điều kiện khí hậu (ENSO) và độ ẩm vùng trồng                                | CH4 (so sánh nhóm, kiểm định): r và |r| có khác nhau giữa pha ENSO (La Niña/Trung tính/El Niño) và giữa điều kiện khô/bình thường/ẩm không?                                | enso_phase (ONI ±0,5), moisture (tercile mở rộng water_balance_anom_90d), r, |r| | So sánh nhóm; Welch ANOVA/Kruskal–Wallis + HAC + bootstrap (NB05)                                                                       | Bảng 02_nhom_enso, 02_nhom_moisture; H08–H09; ANOVA A2 |
-| MT5  | Lượng hóa liên hệ hai biến và nhiều biến giữa các yếu tố tại t với r, |r| tuần kế tiếp   | CH5 (liên hệ): Biến nào có liên hệ thống kê với r và |r| sau hiệu chỉnh FDR và HAC? Liên hệ có ổn định theo thời kỳ và còn tồn tại khi kiểm soát các nhóm biến khác không? | 19 biến chọn lọc thuộc 6 nhóm (pc.SELECTED_X)                                    | Spearman + hồi quy HAC, BH-FDR, ổn định theo 2 nửa mẫu, CCF; hồi quy đa biến HAC, VIF, Wald theo nhóm, R² ngoài mẫu, PCA khối thời tiết | Bảng 03_*, 04_*; H10–H15                               |
+| MT2  | So sánh lợi suất và biến động giữa các giai đoạn mùa vụ                                  | CH2a (so sánh nhóm, kiểm định): r và |r| tuần kế tiếp có khác nhau giữa các giai đoạn mùa vụ không?                                                                        | season (cal_is_*), r, |r|                                                        | Mô tả theo nhóm + CI block bootstrap; Welch ANOVA, Kruskal–Wallis, hồi quy biến giả HAC (NB05)                                          | Bảng 02_nhom_season; H06; ANOVA A1                     |
+| MT3  | Đánh giá tính tụ cụm của biến động qua chế độ biến động hiện tại                         | CH2b (so sánh nhóm, liên hệ): |r| và tỷ lệ tăng mạnh của tuần kế tiếp có khác nhau theo chế độ biến động tại t không? Có tương tác với mùa vụ không?                       | vol_regime (tercile mở rộng của volatility_20d), |r|, target_binary              | So sánh nhóm; Chi-square + Cramér's V; two-way ANOVA (season × vol_regime) với HAC (NB05)                                               | Bảng 02_nhom_vol_regime; H07; ANOVA A3                 |
+| MT4  | So sánh theo điều kiện khí hậu (ENSO) và độ ẩm vùng trồng                                | CH2c (so sánh nhóm, kiểm định): r và |r| có khác nhau giữa pha ENSO (La Niña/Trung tính/El Niño) và giữa điều kiện khô/bình thường/ẩm không?                               | enso_phase (ONI ±0,5), moisture (tercile mở rộng water_balance_anom_90d), r, |r| | So sánh nhóm; Welch ANOVA/Kruskal–Wallis + HAC + bootstrap (NB05)                                                                       | Bảng 02_nhom_enso, 02_nhom_moisture; H08–H09; ANOVA A2 |
+| MT5  | Lượng hóa liên hệ hai biến và nhiều biến giữa các yếu tố tại t với r, |r| tuần kế tiếp   | CH3 (liên hệ): Biến nào có liên hệ thống kê với r và |r| sau hiệu chỉnh FDR và HAC? Liên hệ có ổn định theo thời kỳ và còn tồn tại khi kiểm soát các nhóm biến khác không? | 19 biến chọn lọc thuộc 6 nhóm (pc.SELECTED_X)                                    | Spearman + hồi quy HAC, BH-FDR, ổn định theo 2 nửa mẫu, CCF; hồi quy đa biến HAC, VIF, Wald theo nhóm, R² ngoài mẫu, PCA khối thời tiết | Bảng 03_*, 04_*; H10–H15                               |
+| MT6  | Dự báo độ lớn biến động |r| tuần kế tiếp và so sánh với mô hình chuẩn                    | CH4 (dự báo): Có dự báo |r| tuần kế tiếp tốt hơn đường trung bình và naive không? Mô hình dựa vào biến nào?                                                                | 19 biến chọn lọc + biến giả mùa vụ; trọng số tuần rủi ro w                       | Hồi quy tuyến tính, LSTM, bản có trọng số và shrinkage; MAE, RMSE, R² ngoài mẫu, R²_w; permutation importance (NB07, NB09)              | Bảng 07_*, 09_*; H19–H20                               |
 
 **Bảng 2.** Giả thuyết/kỳ vọng ban đầu (đặt **trước** khi xem kết quả kiểm định).
 
@@ -37,9 +38,10 @@ với lợi suất và biến động của tuần kế tiếp, có kiểm soát
 | MT3  | H3: |r| tăng dần theo chế độ Thấp → Cao; tỷ lệ tăng mạnh (r > ngưỡng) cao hơn khi biến động cao                                  |
 | MT4  | Kỳ vọng yếu; nếu có, thể hiện ở |r| hơn là r                                                                                     |
 | MT5  | H5a: liên hệ với r yếu (|ρ| < 0,1) và không ổn định; H5b: |r| liên hệ rõ với biến động quá khứ và VIX                            |
+| MT6  | Kỳ vọng: cải thiện nhỏ nếu có, vì |r| có cấu trúc nhưng nhiễu lớn                                                                |
 
-Các câu hỏi được phân loại: CH1 là câu hỏi mô tả; CH2–CH4 là câu hỏi so sánh nhóm và kiểm định giả thuyết; CH5 là câu hỏi liên hệ
-giữa các biến.
+Các câu hỏi được đánh số như báo cáo Word: CH1 là câu hỏi mô tả; CH2 (gồm CH2a mùa vụ, CH2b chế độ biến động, CH2c ENSO và độ ẩm)
+là câu hỏi so sánh nhóm và kiểm định giả thuyết; CH3 là câu hỏi liên hệ giữa các biến; CH4 là câu hỏi dự báo |r| (mục 8).
 
 ### 1.3. Phạm vi và giới hạn
 
@@ -307,41 +309,41 @@ hỗ trợ thống kê, loại (mô tả / đã kiểm định / độ nhạy), 
 | F02  | CH1       | Độ lệch chuẩn r tuần                               | Đã kiểm định (CI)                    | Cao                                            |
 | F03  | CH1       | Hình dạng phân phối r tuần                         | Mô tả + kiểm định phân phối          | Cao                                            |
 | F04  | CH1       | Biến động theo năm                                 | Mô tả                                | Trung bình                                     |
-| F05  | CH2       | Ngô: |r| theo mùa vụ                               | Mô tả có CI (kiểm định ở NB05)       | Trung bình                                     |
-| F06  | CH2       | Cà phê: |r| theo mùa vụ                            | Mô tả có CI (kiểm định ở NB05)       | Thấp                                           |
-| F07  | CH2       | r theo mùa vụ (cả hai)                             | Mô tả có CI                          | Trung bình                                     |
-| F08  | CH3       | |r| theo chế độ biến động                          | Mô tả có CI (kiểm định ở NB05)       | Cao                                            |
-| F09  | CH3       | target_binary × chế độ biến động                   | Đã kiểm định                         | Trung bình                                     |
-| F10  | CH4       | ENSO                                               | Mô tả có CI (kiểm định ở NB05)       | Thấp–trung bình                                |
-| F11  | CH4       | Độ ẩm vùng trồng                                   | Mô tả có CI                          | Thấp–trung bình                                |
-| F12  | CH5       | 19 biến × r tuần kế tiếp                           | Đã kiểm định                         | Cao (đối với kết luận liên hệ yếu)             |
-| F13  | CH5       | volatility_20d × |r|                               | Đã kiểm định                         | Cao                                            |
-| F14  | CH5       | Các biến có liên hệ với |r| (ngoài volatility_20d) | Đã kiểm định                         | Trung bình                                     |
-| F15  | CH5       | Độ nhạy daily / lọc eval_exclude                   | Phân tích độ nhạy                    | Cao                                            |
-| F16  | CH5       | Thời tiết theo độ trễ 0–26 tuần                    | Mô tả (chưa hiệu chỉnh nhiều độ trễ) | Thấp                                           |
-| F17  | CH5       | Quan hệ đồng thời với USD/BRL                      | Đã kiểm định (đồng thời)             | Cao                                            |
-| F18  | CH5       | Đa cộng tuyến                                      | Chẩn đoán                            | Cao                                            |
-| F19  | CH5       | Mô hình đa biến của r                              | Đã kiểm định                         | Cao                                            |
-| F20  | CH5       | Mô hình đa biến của |r|                            | Đã kiểm định                         | Cao                                            |
-| F21  | CH5       | Hai biến → đa biến                                 | Đã kiểm định                         | Trung bình–cao                                 |
-| F21b | CH5       | Độ bền với biến giả tháng                          | Phân tích độ nhạy                    | Trung bình–cao                                 |
-| F22  | CH5       | Tương tác vol × mùa vụ (|r|)                       | Đã kiểm định                         | Trung bình                                     |
-| F23  | CH5       | PCA khối thời tiết                                 | Khám phá + độ bền                    | Trung bình                                     |
-| F24  | CH2       | A1: r tuần kế tiếp ~ season (Cà phê)               | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
-| F25  | CH2       | A1: |r| tuần kế tiếp ~ season (Cà phê)             | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F26  | CH4       | A2: r tuần kế tiếp ~ enso_phase (Cà phê)           | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
-| F27  | CH4       | A2: |r| tuần kế tiếp ~ enso_phase (Cà phê)         | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F28  | CH2       | A1: r tuần kế tiếp ~ season (Ngô)                  | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F29  | CH2       | A1: |r| tuần kế tiếp ~ season (Ngô)                | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F30  | CH4       | A2: r tuần kế tiếp ~ enso_phase (Ngô)              | Đã kiểm định                         | Cao                                            |
-| F31  | CH4       | A2: |r| tuần kế tiếp ~ enso_phase (Ngô)            | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F32  | CH3       | A3: |r| tuần kế tiếp ~ Mùa vụ (Cà phê)             | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
-| F33  | CH3       | A3: |r| tuần kế tiếp ~ Chế độ biến động (Cà phê)   | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F34  | CH3       | A3: |r| tuần kế tiếp ~ Tương tác (Cà phê)          | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F35  | CH3       | A3: |r| tuần kế tiếp ~ Mùa vụ (Ngô)                | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F36  | CH3       | A3: |r| tuần kế tiếp ~ Chế độ biến động (Ngô)      | Đã kiểm định                         | Cao                                            |
-| F37  | CH3       | A3: |r| tuần kế tiếp ~ Tương tác (Ngô)             | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
-| F38  | CH4       | ENSO theo từng đợt (ngô, r)                        | Phân tích độ nhạy (đơn vị = đợt)     | Trung bình (ít đợt, n = 17)                    |
+| F05  | CH2a      | Ngô: |r| theo mùa vụ                               | Mô tả có CI (kiểm định ở NB05)       | Trung bình                                     |
+| F06  | CH2a      | Cà phê: |r| theo mùa vụ                            | Mô tả có CI (kiểm định ở NB05)       | Thấp                                           |
+| F07  | CH2a      | r theo mùa vụ (cả hai)                             | Mô tả có CI                          | Trung bình                                     |
+| F08  | CH2b      | |r| theo chế độ biến động                          | Mô tả có CI (kiểm định ở NB05)       | Cao                                            |
+| F09  | CH2b      | target_binary × chế độ biến động                   | Đã kiểm định                         | Trung bình                                     |
+| F10  | CH2c      | ENSO                                               | Mô tả có CI (kiểm định ở NB05)       | Thấp–trung bình                                |
+| F11  | CH2c      | Độ ẩm vùng trồng                                   | Mô tả có CI                          | Thấp–trung bình                                |
+| F12  | CH3       | 19 biến × r tuần kế tiếp                           | Đã kiểm định                         | Cao (đối với kết luận liên hệ yếu)             |
+| F13  | CH3       | volatility_20d × |r|                               | Đã kiểm định                         | Cao                                            |
+| F14  | CH3       | Các biến có liên hệ với |r| (ngoài volatility_20d) | Đã kiểm định                         | Trung bình                                     |
+| F15  | CH3       | Độ nhạy daily / lọc eval_exclude                   | Phân tích độ nhạy                    | Cao                                            |
+| F16  | CH3       | Thời tiết theo độ trễ 0–26 tuần                    | Mô tả (chưa hiệu chỉnh nhiều độ trễ) | Thấp                                           |
+| F17  | CH3       | Quan hệ đồng thời với USD/BRL                      | Đã kiểm định (đồng thời)             | Cao                                            |
+| F18  | CH3       | Đa cộng tuyến                                      | Chẩn đoán                            | Cao                                            |
+| F19  | CH3       | Mô hình đa biến của r                              | Đã kiểm định                         | Cao                                            |
+| F20  | CH3       | Mô hình đa biến của |r|                            | Đã kiểm định                         | Cao                                            |
+| F21  | CH3       | Hai biến → đa biến                                 | Đã kiểm định                         | Trung bình–cao                                 |
+| F21b | CH3       | Độ bền với biến giả tháng                          | Phân tích độ nhạy                    | Trung bình–cao                                 |
+| F22  | CH3       | Tương tác vol × mùa vụ (|r|)                       | Đã kiểm định                         | Trung bình                                     |
+| F23  | CH3       | PCA khối thời tiết                                 | Khám phá + độ bền                    | Trung bình                                     |
+| F24  | CH2a      | A1: r tuần kế tiếp ~ season (Cà phê)               | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
+| F25  | CH2a      | A1: |r| tuần kế tiếp ~ season (Cà phê)             | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F26  | CH2c      | A2: r tuần kế tiếp ~ enso_phase (Cà phê)           | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
+| F27  | CH2c      | A2: |r| tuần kế tiếp ~ enso_phase (Cà phê)         | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F28  | CH2a      | A1: r tuần kế tiếp ~ season (Ngô)                  | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F29  | CH2a      | A1: |r| tuần kế tiếp ~ season (Ngô)                | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F30  | CH2c      | A2: r tuần kế tiếp ~ enso_phase (Ngô)              | Đã kiểm định                         | Cao                                            |
+| F31  | CH2c      | A2: |r| tuần kế tiếp ~ enso_phase (Ngô)            | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F32  | CH2b      | A3: |r| tuần kế tiếp ~ Mùa vụ (Cà phê)             | Đã kiểm định                         | Cao (đối với kết luận không có bằng chứng)     |
+| F33  | CH2b      | A3: |r| tuần kế tiếp ~ Chế độ biến động (Cà phê)   | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F34  | CH2b      | A3: |r| tuần kế tiếp ~ Tương tác (Cà phê)          | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F35  | CH2b      | A3: |r| tuần kế tiếp ~ Mùa vụ (Ngô)                | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F36  | CH2b      | A3: |r| tuần kế tiếp ~ Chế độ biến động (Ngô)      | Đã kiểm định                         | Cao                                            |
+| F37  | CH2b      | A3: |r| tuần kế tiếp ~ Tương tác (Ngô)             | Đã kiểm định                         | Thấp–trung bình (bằng chứng yếu/không ổn định) |
+| F38  | CH2c      | ENSO theo từng đợt (ngô, r)                        | Phân tích độ nhạy (đơn vị = đợt)     | Trung bình (ít đợt, n = 17)                    |
 
 **Những phát hiện chính, xếp theo độ chắc chắn:**
 
@@ -764,14 +766,15 @@ năm (đã kiểm tra bằng FE tháng); lựa chọn biến dựa trên tri th�
 
 - **CH1:** Lợi suất tuần của cả hai mặt hàng có trung bình không khác 0, đuôi dày; cà phê biến động hơn ngô khoảng 1,2 lần, và biến động
   thay đổi mạnh theo năm.
-- **CH2:** Không có bằng chứng vững (sau HAC + FDR) rằng lợi suất hoặc độ lớn biến động khác nhau giữa các giai đoạn mùa vụ. Dấu hiệu |r|
+- **CH2a:** Không có bằng chứng vững (sau HAC + FDR) rằng lợi suất hoặc độ lớn biến động khác nhau giữa các giai đoạn mùa vụ. Dấu hiệu |r|
   cao hơn ở giai đoạn thụ phấn của ngô xuất hiện ở so sánh cặp nhưng không ổn định qua các mẫu phụ.
-- **CH3:** Biến động tụ cụm: ở ngô, |r| tuần kế tiếp khác nhau rõ giữa các chế độ biến động hiện tại, bền với mọi mẫu phụ; ở cà phê, hiệu
+- **CH2b:** Biến động tụ cụm: ở ngô, |r| tuần kế tiếp khác nhau rõ giữa các chế độ biến động hiện tại, bền với mọi mẫu phụ; ở cà phê, hiệu
   ứng yếu: CI cặp Cao–Thấp loại trừ 0 (Bảng 10) nhưng kiểm định tổng thể HAC không có ý nghĩa ở mẫu chính. Không có bằng chứng tương tác với mùa vụ sau hiệu chỉnh.
-- **CH4:** Lợi suất ngô khác nhau giữa các pha ENSO (La Niña cao hơn El Niño), bền với HAC lag dài, block bootstrap 52 tuần, mẫu daily,
+- **CH2c:** Lợi suất ngô khác nhau giữa các pha ENSO (La Niña cao hơn El Niño), bền với HAC lag dài, block bootstrap 52 tuần, mẫu daily,
   mẫu đã lọc `eval_exclude` và phân tích theo đợt; riêng nửa đầu mẫu chưa đạt ý nghĩa (Bảng 25). Cỡ hiệu ứng nhỏ và số đợt ít. Không có bằng chứng vững cho cà phê. Độ ẩm vùng trồng không cho khác biệt có ý nghĩa.
-- **CH5:** Các yếu tố tại t hầu như không liên hệ với hướng giá tuần sau; liên hệ với độ lớn biến động rõ hơn. Phần lớn kết luận hai biến được
+- **CH3:** Các yếu tố tại t hầu như không liên hệ với hướng giá tuần sau; liên hệ với độ lớn biến động rõ hơn. Phần lớn kết luận hai biến được
   giữ khi kiểm soát đa biến, trừ một số liên hệ của cà phê.
+- **CH4:** Dự báo |r| tuần kế tiếp: Ngô: 3 mô hình đạt quy tắc, tốt nhất hồi quy + shrinkage (R² ngoài mẫu 0,062); Cà phê: không mô hình nào đạt quy tắc (MAE và RMSE thấp hơn hai mô hình chuẩn, R² ngoài mẫu > 0). LSTM, kể cả bản có trọng số, không tốt hơn đường trung bình. Mức cải thiện nhỏ, chưa có khoảng tin cậy.
 
 **Giá trị của phân tích.** Kết quả cho thấy trọng tâm hợp lý của đồ án là **mô tả và giải thích rủi ro (biến động)**, chứ không phải dự
 báo hướng giá ngắn hạn. Đồng thời, bộ quy trình kiểm định (HAC, bootstrap theo khối, FDR, phân tích độ nhạy) có thể áp dụng lại cho dữ
@@ -823,7 +826,7 @@ hiện ENSO–ngô.
 | Yeu_cau                                                                                  | Da_lam     | Bang_chung_File                                                                    | Da_kiem_chung_bang_thuc_thi   | Van_de_con_lai                                        |
 |:-----------------------------------------------------------------------------------------|:-----------|:-----------------------------------------------------------------------------------|:------------------------------|:------------------------------------------------------|
 | Audit repository & dataset (GitHub × Kaggle)                                             | Có         | 01_audit_du_lieu.ipynb; tables/01_*.csv; version_info.json                         | True                          | Số Version Kaggle chưa được cung cấp (đã ghi SHA-256) |
-| Mục tiêu tổng quát, 5 mục tiêu SMART, câu hỏi, giả thuyết, phạm vi                       | Có         | 02 mục 1; tables/02_muc_tieu_cau_hoi.csv                                           | True                          | —                                                     |
+| Mục tiêu tổng quát, 6 mục tiêu SMART, câu hỏi, giả thuyết, phạm vi                       | Có         | 02 mục 1; tables/02_muc_tieu_cau_hoi.csv                                           | True                          | —                                                     |
 | Gom nhóm có cơ sở + độ nhạy ngưỡng                                                       | Có         | 02 mục 3; 02_kich_thuoc_nhom.csv; 02_nhom_do_nhay_nguong.csv                       | True                          | Không dùng clustering (có lý do)                      |
 | So sánh nhóm (mô tả, CI, effect size) + biểu đồ                                          | Có         | 02_nhom_*.csv; H03–H09                                                             | True                          | —                                                     |
 | Findings Log                                                                             | Có         | outputs/findings_log.csv/.md                                                       | True                          | —                                                     |

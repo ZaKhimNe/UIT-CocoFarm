@@ -9,8 +9,8 @@
 # |---|---|---|
 # | `mat_hang.csv` | 2 dòng: Cà phê, Ngô | Bảng chiều (slicer) |
 # | `tuan.csv` | `load(<crop>_weekly)`, `pc.vol_regime`, `pc.need_weight` | Tổng quan (CH1), Theo nhóm (theo tháng) |
-# | `nhom.csv` | `02_nhom_season/vol_regime/enso_phase.csv` | So sánh nhóm (CH2–CH4) |
-# | `lien_he.csv` | `03_hai_bien_weekly.csv` | Yếu tố liên hệ (CH5) |
+# | `nhom.csv` | `02_nhom_season/vol_regime/enso_phase.csv` | So sánh nhóm (CH2a–CH2c) |
+# | `lien_he.csv` | `03_hai_bien_weekly.csv` | Yếu tố liên hệ (CH3) |
 # | `du_bao.csv`, `thang_do.csv` | `07_du_bao_test.csv` (+ cột `du_bao_hoi_quy_shrinkage` từ `09_du_bao_test.csv`), `07_thang_do.csv` | Dự báo (CH4) |
 # | `score_w.csv` | `09_score_w.csv` | Dự báo (Score_w, R²_w) |
 # | `importance.csv`, `importance_nhom.csv` | `09_importance.csv`, `09_importance_nhom.csv` | Yếu tố |

@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 03 — Phân tích hai biến (Bivariate Analysis)
 #
-# **Câu hỏi (CH5, phần hai biến):** Biến nào đo được tại t có liên hệ thống kê với lợi suất r và độ lớn biến động |r|
+# **Câu hỏi (CH3, phần hai biến):** Biến nào đo được tại t có liên hệ thống kê với lợi suất r và độ lớn biến động |r|
 # của tuần kế tiếp? Liên hệ có còn sau hiệu chỉnh nhiều phép thử, có bền với phụ thuộc thời gian, có ổn định theo thời kỳ?
 #
 # **Thiết kế:**
@@ -270,7 +270,7 @@ n_naive = int(cmp_.daily_naive_sig_nhung_HAC_khong.sum())
 stable3 = cmp_[cmp_.ket_luan_on_dinh_3_mau]
 
 findings += [
-    dict(ID="F12", cau_hoi="CH5", bien_nhom="19 biến × r tuần kế tiếp",
+    dict(ID="F12", cau_hoi="CH3", bien_nhom="19 biến × r tuần kế tiếp",
          phat_hien=(f"Sau HAC + BH-FDR, {len(sig_r)}/{(main.Y=='r_pct').sum()} cặp với r có ý nghĩa; |ρ| lớn nhất chỉ {max_abs_r:.3f}. "
                     + ("Các cặp có ý nghĩa: " + "; ".join(f"{x.crop} {x.X}: {fmt(x)}" for _, x in sig_r.iterrows()) if len(sig_r) else
                        "Không có cặp nào có ý nghĩa.")),
@@ -278,32 +278,32 @@ findings += [
          loai="Đã kiểm định", do_tin_cay="Cao (đối với kết luận liên hệ yếu)",
          han_che="Chỉ kiểm tra quan hệ đơn điệu từng cặp; không loại trừ quan hệ có điều kiện",
          buoc_tiep="Kiểm tra đa biến (NB04)", du_lieu="weekly", n=f"≈{int(main.n.median())} mỗi cặp"),
-    dict(ID="F13", cau_hoi="CH5", bien_nhom="volatility_20d × |r|",
+    dict(ID="F13", cau_hoi="CH3", bien_nhom="volatility_20d × |r|",
          phat_hien=f"Biến động tụ cụm: biến động 20 phiên tại t liên hệ dương với |r| tuần kế tiếp. Cà phê {fmt(vcf)}. Ngô {fmt(vcn)}",
          bang_chung="tables/03_hai_bien_weekly.csv; H10, H11, H12", ho_tro_thong_ke="Spearman, HAC, BH-FDR; ổn định 2 nửa mẫu",
          loai="Đã kiểm định", do_tin_cay="Cao",
          han_che="Liên hệ dự báo về độ lớn, không về hướng; độ mạnh thay đổi theo thời kỳ (H12)", buoc_tiep="Kiểm soát đa biến (NB04), ANOVA A3",
          du_lieu="weekly", n=f"{int(vcf.n)} / {int(vcn.n)}"),
-    dict(ID="F14", cau_hoi="CH5", bien_nhom="Các biến có liên hệ với |r| (ngoài volatility_20d)",
+    dict(ID="F14", cau_hoi="CH3", bien_nhom="Các biến có liên hệ với |r| (ngoài volatility_20d)",
          phat_hien="; ".join(f"{x.crop} {x.X}: ρ = {x.spearman_rho:+.3f}, q = {x.p_HAC_BH:.2g}"
                              for _, x in sig_a[sig_a.X != "volatility_20d"].sort_values("p_HAC").iterrows()) or "Không có",
          bang_chung="tables/03_hai_bien_weekly.csv", ho_tro_thong_ke="HAC + BH-FDR", loai="Đã kiểm định",
          do_tin_cay="Trung bình", han_che="Nhiều biến tương quan với nhau và với volatility_20d → có thể trùng thông tin",
          buoc_tiep="Hồi quy đa biến + VIF (NB04)", du_lieu="weekly", n="≈1100–1167"),
-    dict(ID="F15", cau_hoi="CH5", bien_nhom="Độ nhạy daily / lọc eval_exclude",
+    dict(ID="F15", cau_hoi="CH3", bien_nhom="Độ nhạy daily / lọc eval_exclude",
          phat_hien=(f"{n_naive}/{len(cmp_)} cặp daily có p Spearman thông thường < 0,05 nhưng không còn ý nghĩa sau HAC+FDR. "
                     f"{len(stable3)} cặp có ý nghĩa và cùng dấu ở cả 3 mẫu (weekly, daily, weekly đã lọc): "
                     + ("; ".join(f"{x.crop} {x.X}→{x.Y}" for _, x in stable3.iterrows()) or "không có")),
          bang_chung="tables/03_hai_bien_so_sanh_do_nhay.csv", ho_tro_thong_ke="So sánh 3 mẫu", loai="Phân tích độ nhạy",
          do_tin_cay="Cao", han_che="Daily và weekly cùng nguồn — không phải bằng chứng độc lập",
          buoc_tiep="—", du_lieu="daily + weekly", n="—"),
-    dict(ID="F16", cau_hoi="CH5", bien_nhom="Thời tiết theo độ trễ 0–26 tuần",
+    dict(ID="F16", cau_hoi="CH3", bien_nhom="Thời tiết theo độ trễ 0–26 tuần",
          phat_hien="; ".join(f"{x.crop} {x.X}: {int(x.so_vuot_dai)}/{x.so_do_tre} độ trễ vượt dải 95% (kỳ vọng ngẫu nhiên ≈ {x.ky_vong_vuot_do_ngau_nhien:.1f}), |ρ| max {x.max_abs_rho:.3f}"
                              for _, x in ccf_summary.iterrows()),
          bang_chung="tables/03_tuong_quan_cheo.csv; H13", ho_tro_thong_ke="CCF Spearman, dải ±1,96/√n",
          loai="Mô tả (chưa hiệu chỉnh nhiều độ trễ)", do_tin_cay="Thấp",
          han_che="27 độ trễ × 3 biến; thời tiết là trung bình 5 vùng", buoc_tiep="—", du_lieu="weekly", n="≈1140–1167"),
-    dict(ID="F17", cau_hoi="CH5", bien_nhom="Quan hệ đồng thời với USD/BRL",
+    dict(ID="F17", cau_hoi="CH3", bien_nhom="Quan hệ đồng thời với USD/BRL",
          phat_hien=f"Lợi suất tuần của cà phê và USD/BRL cùng tuần có liên hệ âm: {fmt(usd_cf)} (BRL mất giá đi cùng giá cà phê USD giảm). "
                    + "; ".join(f"{x.crop} {x['X (cùng tuần)']}: ρ = {x.spearman_rho:+.3f}, q = {x.p_HAC_BH:.2g}"
                                for _, x in con[con.p_HAC_BH < 0.05].iterrows() if not (x.crop == 'coffee' and x['X (cùng tuần)'] == 'usd_brl_ret_1w')),

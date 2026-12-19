@@ -1,7 +1,7 @@
 # %% [markdown]
 # # 04 — Phân tích nhiều biến (Multivariate Analysis)
 #
-# **Câu hỏi (CH5, phần đa biến):** Khi đưa đồng thời các nhóm biến thị trường, thời tiết, vĩ mô, vị thế, khí hậu, liên thị trường
+# **Câu hỏi (CH3, phần đa biến):** Khi đưa đồng thời các nhóm biến thị trường, thời tiết, vĩ mô, vị thế, khí hậu, liên thị trường
 # và mùa vụ vào cùng một mô hình, liên hệ nào còn lại? Kết quả đa biến có thay đổi nhận định của phân tích hai biến không?
 #
 # **Thiết kế:**
@@ -340,12 +340,12 @@ kept = cmp_[cmp_.thay_doi == "Giữ ý nghĩa, cùng dấu"]
 vif_max = vif.groupby("mat_hang").VIF.max()
 n80 = pca_var.groupby("mat_hang").apply(lambda t: int((t.tich_luy < 0.8).sum() + 1))
 findings += [
-    dict(ID="F18", cau_hoi="CH5", bien_nhom="Đa cộng tuyến",
+    dict(ID="F18", cau_hoi="CH3", bien_nhom="Đa cộng tuyến",
          phat_hien="VIF lớn nhất: " + "; ".join(f"{k} {v:.2f}" for k, v in vif_max.items()) +
                    " — " + ("không vượt 5, giữ toàn bộ biến" if vif_max.max() < 5 else "có biến VIF > 5, xem bảng 04_vif"),
          bang_chung="tables/04_vif.csv", ho_tro_thong_ke="VIF", loai="Chẩn đoán", do_tin_cay="Cao",
          han_che="VIF chỉ đo đa cộng tuyến tuyến tính", buoc_tiep="—", du_lieu="weekly", n="1167"),
-    dict(ID="F19", cau_hoi="CH5", bien_nhom="Mô hình đa biến của r",
+    dict(ID="F19", cau_hoi="CH3", bien_nhom="Mô hình đa biến của r",
          phat_hien=(f"R² trong mẫu: cà phê {diag_r('coffee','r_pct').R2:.3f}, ngô {diag_r('corn','r_pct').R2:.3f}; "
                     f"R² ngoài mẫu (30% cuối): cà phê {oos_r('coffee','r_pct').R2_ngoai_mau:.3f}, ngô {oos_r('corn','r_pct').R2_ngoai_mau:.3f}. "
                     "Nhóm biến có Wald HAC p < 0,05: " + ("; ".join(f"{x.mat_hang} {x.nhom} (p={x.p_Wald_HAC:.3g}, ΔR²={x.R2_tang_them:.3f})"
@@ -353,7 +353,7 @@ findings += [
          bang_chung="tables/04_chan_doan_mo_hinh.csv; 04_ngoai_mau.csv; 04_kiem_dinh_theo_nhom_bien.csv; H15",
          ho_tro_thong_ke="OLS HAC, Wald theo nhóm, R² ngoài mẫu", loai="Đã kiểm định", do_tin_cay="Cao",
          han_che="Mô hình tuyến tính; 7 nhóm Wald chưa hiệu chỉnh nhiều phép thử", buoc_tiep="—", du_lieu="weekly", n="1167"),
-    dict(ID="F20", cau_hoi="CH5", bien_nhom="Mô hình đa biến của |r|",
+    dict(ID="F20", cau_hoi="CH3", bien_nhom="Mô hình đa biến của |r|",
          phat_hien=(f"R² trong mẫu: cà phê {diag_r('coffee','absr_pct').R2:.3f}, ngô {diag_r('corn','absr_pct').R2:.3f}; "
                     f"R² ngoài mẫu: cà phê {oos_r('coffee','absr_pct').R2_ngoai_mau:.3f}, ngô {oos_r('corn','absr_pct').R2_ngoai_mau:.3f}. "
                     "Nhóm có Wald HAC p < 0,05: " + "; ".join(f"{x.mat_hang} {x.nhom} (p={x.p_Wald_HAC:.3g}, ΔR²={x.R2_tang_them:.3f})"
@@ -361,13 +361,13 @@ findings += [
          bang_chung="tables/04_kiem_dinh_theo_nhom_bien.csv; 04_ngoai_mau.csv; H15", ho_tro_thong_ke="OLS HAC, Wald",
          loai="Đã kiểm định", do_tin_cay="Cao", han_che="|r| lệch phải → phần dư không chuẩn (đã dùng HAC)", buoc_tiep="ANOVA A3",
          du_lieu="weekly", n="1167"),
-    dict(ID="F21", cau_hoi="CH5", bien_nhom="Hai biến → đa biến",
+    dict(ID="F21", cau_hoi="CH3", bien_nhom="Hai biến → đa biến",
          phat_hien=("Mất ý nghĩa khi kiểm soát các nhóm khác + mùa vụ: " + ("; ".join(f"{x.mat_hang} {x.X}→{x.Y}" for _, x in lost.iterrows()) or "không có")
                     + ". Giữ ý nghĩa và cùng dấu: " + ("; ".join(f"{x.mat_hang} {x.X}→{x.Y}" for _, x in kept.iterrows()) or "không có")),
          bang_chung="tables/04_so_sanh_hai_bien_da_bien.csv", ho_tro_thong_ke="So sánh q_BH hai biến (NB03) và đa biến",
          loai="Đã kiểm định", do_tin_cay="Trung bình–cao",
          han_che="Hai cách đo khác nhau (Spearman vs hệ số OLS chuẩn hóa)", buoc_tiep="Diễn giải trong báo cáo", du_lieu="weekly", n="1167"),
-    dict(ID="F21b", cau_hoi="CH5", bien_nhom="Độ bền với biến giả tháng",
+    dict(ID="F21b", cau_hoi="CH3", bien_nhom="Độ bền với biến giả tháng",
          phat_hien="Bền với FE tháng: " + ("; ".join(f"{x.mat_hang} {x.bien}→{x.Y} (hệ số {x.he_so_FE_thang:+.2f}, q={x.q_BH_FE_thang:.3g})"
                                                     for _, x in mfe[mfe.ket_luan == 'Bền với FE tháng'].iterrows()) or "không có")
                    + ". Mất khi dùng FE tháng: " + ("; ".join(f"{x.mat_hang} {x.bien}→{x.Y}" for _, x in mfe[mfe.ket_luan == 'Mất khi dùng FE tháng'].iterrows()) or "không có")
@@ -375,11 +375,11 @@ findings += [
          bang_chung="tables/04_kiem_tra_fe_thang.csv", ho_tro_thong_ke="OLS HAC + 11 biến giả tháng, BH-FDR",
          loai="Phân tích độ nhạy", do_tin_cay="Trung bình–cao",
          han_che="FE tháng không loại được chu kỳ khác (ví dụ chu kỳ nhiều năm)", buoc_tiep="—", du_lieu="weekly", n="1167"),
-    dict(ID="F22", cau_hoi="CH5", bien_nhom="Tương tác vol × mùa vụ (|r|)",
+    dict(ID="F22", cau_hoi="CH3", bien_nhom="Tương tác vol × mùa vụ (|r|)",
          phat_hien="; ".join(f"{m}: Wald chung p = {g.p_Wald_chung.iloc[0]:.3g}" for m, g in inter_t.groupby("mat_hang")),
          bang_chung="tables/04_tuong_tac_vol_mua_vu.csv", ho_tro_thong_ke="Wald HAC cho các số hạng tương tác", loai="Đã kiểm định",
          do_tin_cay="Trung bình", han_che="Nhóm thụ phấn nhỏ", buoc_tiep="ANOVA A3", du_lieu="weekly", n="1167"),
-    dict(ID="F23", cau_hoi="CH5", bien_nhom="PCA khối thời tiết",
+    dict(ID="F23", cau_hoi="CH3", bien_nhom="PCA khối thời tiết",
          phat_hien="Số thành phần cần để đạt 80% phương sai: " + "; ".join(f"{k} {v}" for k, v in n80.items())
                    + ". Thay 5 biến thời tiết bằng 3 PC: " + "; ".join(f"{x.mat_hang} {x.Y}: p = {x.p:.3g} (5 biến gốc p = {x.p_khoi_thoi_tiet_5_bien_goc:.3g})"
                                                                      for _, x in pca_test.iterrows()),

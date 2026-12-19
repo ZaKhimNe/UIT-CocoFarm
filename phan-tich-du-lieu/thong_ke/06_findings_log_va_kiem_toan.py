@@ -138,7 +138,7 @@ nb_ok = {nb: (Path(pc.HERE / f"{nb}.ipynb").exists()) for nb in
          ["01_audit_du_lieu", "02_muc_tieu_va_so_sanh_nhom", "03_phan_tich_hai_bien", "04_phan_tich_nhieu_bien", "05_anova"]}
 comp = pd.DataFrame([
     ["Audit repository & dataset (GitHub × Kaggle)", "Có", "01_audit_du_lieu.ipynb; tables/01_*.csv; version_info.json", exists("01_bang_audit.csv"), "Số Version Kaggle chưa được cung cấp (đã ghi SHA-256)"],
-    ["Mục tiêu tổng quát, 5 mục tiêu SMART, câu hỏi, giả thuyết, phạm vi", "Có", "02 mục 1; tables/02_muc_tieu_cau_hoi.csv", exists("02_muc_tieu_cau_hoi.csv"), "—"],
+    ["Mục tiêu tổng quát, 6 mục tiêu SMART, câu hỏi, giả thuyết, phạm vi", "Có", "02 mục 1; tables/02_muc_tieu_cau_hoi.csv", exists("02_muc_tieu_cau_hoi.csv"), "—"],
     ["Gom nhóm có cơ sở + độ nhạy ngưỡng", "Có", "02 mục 3; 02_kich_thuoc_nhom.csv; 02_nhom_do_nhay_nguong.csv", exists("02_nhom_do_nhay_nguong.csv"), "Không dùng clustering (có lý do)"],
     ["So sánh nhóm (mô tả, CI, effect size) + biểu đồ", "Có", "02_nhom_*.csv; H03–H09", exists("02_nhom_season.csv", "H06_*.png"), "—"],
     ["Findings Log", "Có", "outputs/findings_log.csv/.md", (pc.OUT / "findings_log.csv").exists(), "—"],

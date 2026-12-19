@@ -45,29 +45,35 @@ objectives = pd.DataFrame([
      "Thống kê mô tả; CI trung bình HAC; tỷ số độ lệch chuẩn với CI block bootstrap; ACF",
      "Bảng 02_mo_ta_*; H03–H05"],
     ["MT2", "So sánh lợi suất và biến động giữa các giai đoạn mùa vụ",
-     "CH2 (so sánh nhóm, kiểm định): r và |r| tuần kế tiếp có khác nhau giữa các giai đoạn mùa vụ không?",
+     "CH2a (so sánh nhóm, kiểm định): r và |r| tuần kế tiếp có khác nhau giữa các giai đoạn mùa vụ không?",
      "H2a: trung bình r không khác (lịch mùa vụ đã biết trước); H2b: |r| khác, cao hơn ở giai đoạn rủi ro thời tiết (ngô: thụ phấn T7)",
      "season (cal_is_*), r, |r|",
      "Mô tả theo nhóm + CI block bootstrap; Welch ANOVA, Kruskal–Wallis, hồi quy biến giả HAC (NB05)",
      "Bảng 02_nhom_season; H06; ANOVA A1"],
     ["MT3", "Đánh giá tính tụ cụm của biến động qua chế độ biến động hiện tại",
-     "CH3 (so sánh nhóm, liên hệ): |r| và tỷ lệ tăng mạnh của tuần kế tiếp có khác nhau theo chế độ biến động tại t không? Có tương tác với mùa vụ không?",
+     "CH2b (so sánh nhóm, liên hệ): |r| và tỷ lệ tăng mạnh của tuần kế tiếp có khác nhau theo chế độ biến động tại t không? Có tương tác với mùa vụ không?",
      "H3: |r| tăng dần theo chế độ Thấp → Cao; tỷ lệ tăng mạnh (r > ngưỡng) cao hơn khi biến động cao",
      "vol_regime (tercile mở rộng của volatility_20d), |r|, target_binary",
      "So sánh nhóm; Chi-square + Cramér's V; two-way ANOVA (season × vol_regime) với HAC (NB05)",
      "Bảng 02_nhom_vol_regime; H07; ANOVA A3"],
     ["MT4", "So sánh theo điều kiện khí hậu (ENSO) và độ ẩm vùng trồng",
-     "CH4 (so sánh nhóm, kiểm định): r và |r| có khác nhau giữa pha ENSO (La Niña/Trung tính/El Niño) và giữa điều kiện khô/bình thường/ẩm không?",
+     "CH2c (so sánh nhóm, kiểm định): r và |r| có khác nhau giữa pha ENSO (La Niña/Trung tính/El Niño) và giữa điều kiện khô/bình thường/ẩm không?",
      "Kỳ vọng yếu; nếu có, thể hiện ở |r| hơn là r",
      "enso_phase (ONI ±0,5), moisture (tercile mở rộng water_balance_anom_90d), r, |r|",
      "So sánh nhóm; Welch ANOVA/Kruskal–Wallis + HAC + bootstrap (NB05)",
      "Bảng 02_nhom_enso, 02_nhom_moisture; H08–H09; ANOVA A2"],
     ["MT5", "Lượng hóa liên hệ hai biến và nhiều biến giữa các yếu tố tại t với r, |r| tuần kế tiếp",
-     "CH5 (liên hệ): Biến nào có liên hệ thống kê với r và |r| sau hiệu chỉnh FDR và HAC? Liên hệ có ổn định theo thời kỳ và còn tồn tại khi kiểm soát các nhóm biến khác không?",
+     "CH3 (liên hệ): Biến nào có liên hệ thống kê với r và |r| sau hiệu chỉnh FDR và HAC? Liên hệ có ổn định theo thời kỳ và còn tồn tại khi kiểm soát các nhóm biến khác không?",
      "H5a: liên hệ với r yếu (|ρ| < 0,1) và không ổn định; H5b: |r| liên hệ rõ với biến động quá khứ và VIX",
      "19 biến chọn lọc thuộc 6 nhóm (pc.SELECTED_X)",
      "Spearman + hồi quy HAC, BH-FDR, ổn định theo 2 nửa mẫu, CCF; hồi quy đa biến HAC, VIF, Wald theo nhóm, R² ngoài mẫu, PCA khối thời tiết",
      "Bảng 03_*, 04_*; H10–H15"],
+    ["MT6", "Dự báo độ lớn biến động |r| tuần kế tiếp và so sánh với mô hình chuẩn",
+     "CH4 (dự báo): Có dự báo |r| tuần kế tiếp tốt hơn đường trung bình và naive không? Mô hình dựa vào biến nào?",
+     "Kỳ vọng: cải thiện nhỏ nếu có, vì |r| có cấu trúc nhưng nhiễu lớn",
+     "19 biến chọn lọc + biến giả mùa vụ; trọng số tuần rủi ro w",
+     "Hồi quy tuyến tính, LSTM, bản có trọng số và shrinkage; MAE, RMSE, R² ngoài mẫu, R²_w; permutation importance (NB07, NB09)",
+     "Bảng 07_*, 09_*; H19–H20"],
 ], columns=["ID", "Mục tiêu", "Câu hỏi nghiên cứu", "Giả thuyết / kỳ vọng", "Biến", "Phương pháp", "Đầu ra"])
 pc.save_table(objectives, "02_muc_tieu_cau_hoi", decimals=None)
 objectives
@@ -380,20 +386,20 @@ moist = group_tabs["moisture"]
 moist_sig = moist[(moist.chenh_CI95_lo > 0) | (moist.chenh_CI95_hi < 0)]
 
 findings += [
-    dict(ID="F05", cau_hoi="CH2", bien_nhom="Ngô: |r| theo mùa vụ",
+    dict(ID="F05", cau_hoi="CH2a", bien_nhom="Ngô: |r| theo mùa vụ",
          phat_hien=f"|r| tuần kế tiếp ở giai đoạn thụ phấn (T7) {txt_pol}" +
                    (" — CI không chứa 0" if ci_excl0(r_pol) else " — CI chứa 0"),
          bang_chung="tables/02_nhom_season.csv; H06", ho_tro_thong_ke="CI95 block bootstrap (khối 10 tuần); kiểm định chính thức ở ANOVA A1",
          loai="Mô tả có CI (kiểm định ở NB05)", do_tin_cay="Trung bình" if ci_excl0(r_pol) else "Thấp",
          han_che="Thụ phấn chỉ 1 tháng/năm (n nhỏ hơn); nhiều so sánh nhóm", buoc_tiep="ANOVA A1 + HAC + độ nhạy",
          du_lieu="corn_weekly", n=str(int(r_pol.n))),
-    dict(ID="F06", cau_hoi="CH2", bien_nhom="Cà phê: |r| theo mùa vụ",
+    dict(ID="F06", cau_hoi="CH2a", bien_nhom="Cà phê: |r| theo mùa vụ",
          phat_hien=f"|r| ở mùa thu hoạch/đông Brazil (T5–T8) {txt_hv}" + (" — CI không chứa 0" if ci_excl0(r_hv) else " — CI chứa 0"),
          bang_chung="tables/02_nhom_season.csv; H06", ho_tro_thong_ke="CI95 block bootstrap; ANOVA A1",
          loai="Mô tả có CI (kiểm định ở NB05)", do_tin_cay="Trung bình" if ci_excl0(r_hv) else "Thấp",
          han_che="T5–T8 gộp thu hoạch và mùa sương giá; nhiều so sánh", buoc_tiep="ANOVA A1",
          du_lieu="coffee_weekly", n=str(int(r_hv.n))),
-    dict(ID="F07", cau_hoi="CH2", bien_nhom="r theo mùa vụ (cả hai)",
+    dict(ID="F07", cau_hoi="CH2a", bien_nhom="r theo mùa vụ (cả hai)",
          phat_hien=(f"Không nhóm mùa vụ nào có chênh lệch trung bình r so với 'Ngoài vụ' với CI95 loại trừ 0"
                     if season_r_sig.empty else
                     f"{len(season_r_sig)} nhóm có CI95 chênh lệch r loại trừ 0: " +
@@ -402,20 +408,20 @@ findings += [
          bang_chung="tables/02_nhom_season.csv", ho_tro_thong_ke="CI95 block bootstrap", loai="Mô tả có CI",
          do_tin_cay="Trung bình", han_che="Chưa hiệu chỉnh nhiều so sánh ở bước này", buoc_tiep="ANOVA A1 (r)",
          du_lieu="weekly", n="1167 mỗi mặt hàng"),
-    dict(ID="F08", cau_hoi="CH3", bien_nhom="|r| theo chế độ biến động",
+    dict(ID="F08", cau_hoi="CH2b", bien_nhom="|r| theo chế độ biến động",
          phat_hien=f"|r| tuần kế tiếp tăng theo chế độ biến động tại t. Cà phê nhóm Cao: {txt_vh_cf}. Ngô nhóm Cao: {txt_vh_cn}",
          bang_chung="tables/02_nhom_vol_regime.csv; H07", ho_tro_thong_ke="CI95 block bootstrap; ANOVA A3",
          loai="Mô tả có CI (kiểm định ở NB05)", do_tin_cay="Cao" if ci_excl0(r_vh_cf) and ci_excl0(r_vh_cn) else "Trung bình",
          han_che="Nhóm theo hạng mở rộng: giai đoạn đầu so với lịch sử ngắn", buoc_tiep="Kiểm tra với ngưỡng cố định (02_nhom_do_nhay_nguong.csv)",
          du_lieu="weekly", n=f"{int(r_vh_cf.n)} / {int(r_vh_cn.n)} (nhóm Cao)"),
-    dict(ID="F09", cau_hoi="CH3", bien_nhom="target_binary × chế độ biến động",
+    dict(ID="F09", cau_hoi="CH2b", bien_nhom="target_binary × chế độ biến động",
          phat_hien="; ".join(f"{r.mat_hang}: Cramér's V = {r.cramers_v:.3f}, χ² p = {r.p_chi2:.4f}, logit-HAC p = {r.p_logit_HAC:.4f}"
                              for _, r in ct.iterrows()),
          bang_chung="tables/02_target_theo_che_do_bien_dong.csv", ho_tro_thong_ke="Chi-square; logit với HAC",
          loai="Đã kiểm định", do_tin_cay="Trung bình",
          han_che="Ngưỡng nhãn khác nhau giữa hai mặt hàng (2,5% vs 1,5%) nên không so sánh mức tỷ lệ chéo mặt hàng",
          buoc_tiep="—", du_lieu="weekly", n=" / ".join(str(int(x)) for x in ct.n)),
-    dict(ID="F10", cau_hoi="CH4", bien_nhom="ENSO",
+    dict(ID="F10", cau_hoi="CH2c", bien_nhom="ENSO",
          phat_hien=("Không có chênh lệch r hoặc |r| giữa các pha ENSO với CI95 loại trừ 0" if enso_sig.empty else
                     "Chênh lệch có CI95 loại trừ 0: " + "; ".join(
                         f"{x.mat_hang} {x.bien} {x.nhom} {x.chenh_vs_tham_chieu:+.2f} [{x.chenh_CI95_lo:+.2f}; {x.chenh_CI95_hi:+.2f}]"
@@ -424,7 +430,7 @@ findings += [
          loai="Mô tả có CI (kiểm định ở NB05)", do_tin_cay="Thấp–trung bình",
          han_che="Chỉ khoảng 17 đợt ENSO trong 22 năm: các tuần cùng pha rất phụ thuộc nhau", buoc_tiep="ANOVA A2",
          du_lieu="weekly", n="1167 mỗi mặt hàng"),
-    dict(ID="F11", cau_hoi="CH4", bien_nhom="Độ ẩm vùng trồng",
+    dict(ID="F11", cau_hoi="CH2c", bien_nhom="Độ ẩm vùng trồng",
          phat_hien=("Không có chênh lệch r hoặc |r| giữa nhóm độ ẩm với CI95 loại trừ 0" if moist_sig.empty else
                     "Chênh lệch có CI95 loại trừ 0: " + "; ".join(
                         f"{x.mat_hang} {x.bien} {x.nhom} {x.chenh_vs_tham_chieu:+.2f} [{x.chenh_CI95_lo:+.2f}; {x.chenh_CI95_hi:+.2f}]"
