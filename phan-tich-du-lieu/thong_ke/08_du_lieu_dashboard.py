@@ -11,7 +11,7 @@
 # | `tuan.csv` | `load(<crop>_weekly)`, `pc.vol_regime`, `pc.need_weight` | Tổng quan (CH1), Theo nhóm (theo tháng) |
 # | `nhom.csv` | `02_nhom_season/vol_regime/enso_phase.csv` | So sánh nhóm (CH2–CH4) |
 # | `lien_he.csv` | `03_hai_bien_weekly.csv` | Yếu tố liên hệ (CH5) |
-# | `du_bao.csv`, `thang_do.csv` | `07_du_bao_test.csv`, `07_thang_do.csv` | Dự báo (CH6) |
+# | `du_bao.csv`, `thang_do.csv` | `07_du_bao_test.csv` (+ cột `du_bao_hoi_quy_shrinkage` từ `09_du_bao_test.csv`), `07_thang_do.csv` | Dự báo (CH4) |
 # | `score_w.csv` | `09_score_w.csv` | Dự báo (Score_w, R²_w) |
 # | `importance.csv`, `importance_nhom.csv` | `09_importance.csv`, `09_importance_nhom.csv` | Yếu tố |
 #
@@ -76,7 +76,15 @@ lien_he.insert(0, "mat_hang", lien_he["dataset"].map({"coffee_weekly": "Cà phê
 assert lien_he.mat_hang.notna().all()
 info.append(write(lien_he, "lien_he"))
 
-info.append(write(pd.read_csv(pc.TAB / "07_du_bao_test.csv"), "du_bao"))
+du_bao = pd.read_csv(pc.TAB / "07_du_bao_test.csv")
+# Thêm dự báo của hồi quy có trọng số + shrinkage (notebook 09) để vẽ cùng 4 mô hình của notebook 07
+p09 = pd.read_csv(pc.TAB / "09_du_bao_test.csv")
+p09 = p09[p09["target"] == "absr_pct"][["Date", "mat_hang", "Hồi quy + shrinkage"]].rename(
+    columns={"Hồi quy + shrinkage": "du_bao_hoi_quy_shrinkage"})
+n0 = len(du_bao)
+du_bao = du_bao.merge(p09, on=["Date", "mat_hang"], how="left", validate="one_to_one")
+assert len(du_bao) == n0 and du_bao["du_bao_hoi_quy_shrinkage"].notna().all()
+info.append(write(du_bao, "du_bao"))
 info.append(write(pd.read_csv(pc.TAB / "07_thang_do.csv"), "thang_do"))
 
 # Kết quả notebook 09: thang đo có trọng số và biến quan trọng

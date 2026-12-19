@@ -1,11 +1,12 @@
 """
-build_report.py — Sinh báo cáo phân tích thống kê (Markdown, tiếng Việt) từ output của notebook 01–06.
+build_report.py — Sinh báo cáo phân tích thống kê (Markdown, tiếng Việt) từ output của notebook 01–09.
 
 Mọi con số trong báo cáo được đọc từ outputs/ tại thời điểm chạy (không gõ tay), nên báo cáo luôn khớp kết quả thực tế.
 Chạy: python build_report.py   (sau run_all.sh hoặc sau khi chạy đủ 6 notebook)
 Đầu ra: ../bao_cao/bao_cao_phan_tich_thong_ke.md
 """
 import json
+import re
 from pathlib import Path
 from string import Template
 
@@ -22,8 +23,36 @@ def t(name):
     return pd.read_csv(TAB / f"{name}.csv")
 
 
-def md(df, floatfmt=".3f"):
-    return df.to_markdown(index=False, floatfmt=floatfmt)
+def md(df, floatfmt=".3f", pcols=()):
+    """Bảng Markdown với dấu phẩy thập phân. pcols: cột p/q ghi theo pval() (vd. "< 0,001")."""
+    x = df.copy()
+    for c in x.columns:
+        if c in pcols:
+            x[c] = x[c].map(lambda v: "—" if pd.isna(v) else pval(v))
+        elif pd.api.types.is_float_dtype(x[c]):
+            x[c] = x[c].map(lambda v: "—" if pd.isna(v) else f"{v:{floatfmt}}".replace(".", ","))
+        elif pd.api.types.is_integer_dtype(x[c]):
+            x[c] = x[c].map(str)
+    return x.to_markdown(index=False, disable_numparse=True)
+
+
+_DEC = re.compile(r"(?<![\w.,])(\d+)\.(\d+)(?!\.\d)(?![A-Za-df-z_])")
+
+
+def dau_phay(text):
+    """Đổi dấu chấm thập phân thành dấu phẩy trong phần chữ (giữ nguyên khối mã ``` và `mã` nội dòng, tên file, định danh)."""
+    out = []
+    for i, block in enumerate(re.split(r"(```.*?```)", text, flags=re.S)):
+        if i % 2:
+            out.append(block); continue
+        lines = []
+        for line in block.split("\n"):
+            if line.lstrip().startswith("#"):          # số mục (### 1.1.) giữ dấu chấm
+                lines.append(line); continue
+            parts = re.split(r"(`[^`\n]*`|\]\([^)]*\))", line)
+            lines.append("".join(p if j % 2 else _DEC.sub(r"\1,\2", p) for j, p in enumerate(parts)))
+        out.append("\n".join(lines))
+    return "".join(out)
 
 
 def pval(p):
@@ -88,7 +117,7 @@ def gtab(g, var):
                           "chenh_vs_tham_chieu", "chenh_CI95_lo", "chenh_CI95_hi"]]
     return md(x.rename(columns={"mat_hang": "Mặt hàng", "nhom": "Nhóm", "mean": "TB", "mean_CI95_lo": "CI95 thấp", "mean_CI95_hi": "CI95 cao",
                                 "median": "Trung vị", "sd": "SD", "chenh_vs_tham_chieu": "Chênh vs nhóm đầu",
-                                "chenh_CI95_lo": "Chênh CI thấp", "chenh_CI95_hi": "Chênh CI cao"}))
+                                "chenh_CI95_lo": "Chênh CI thấp", "chenh_CI95_hi": "Chênh CI cao"}), floatfmt=".2f")
 
 
 V["tab_season_abs"] = gtab("season", "absr_pct"); V["tab_season_r"] = gtab("season", "r_pct")
@@ -110,7 +139,7 @@ V["max_abs_rho_r"] = num(b[b.Y == "r_pct"].spearman_rho.abs().max(), 3)
 bs = b[b.p_HAC_BH < 0.10].sort_values(["Y", "p_HAC"])[["dataset", "X", "Y", "n", "spearman_rho", "rho_CI95_lo", "rho_CI95_hi",
                                                        "p_HAC", "p_HAC_BH", "rho_nua_dau", "rho_nua_sau"]]
 V["tab_biv_sig"] = md(bs.rename(columns={"spearman_rho": "ρ", "rho_CI95_lo": "CI thấp", "rho_CI95_hi": "CI cao", "p_HAC_BH": "q_BH",
-                                         "rho_nua_dau": "ρ nửa đầu", "rho_nua_sau": "ρ nửa sau"}), floatfmt=".4f")
+                                         "rho_nua_dau": "ρ nửa đầu", "rho_nua_sau": "ρ nửa sau"}), floatfmt=".3f", pcols=("p_HAC", "q_BH"))
 sens = t("03_hai_bien_so_sanh_do_nhay")
 V["n_daily_naive"] = int(sens.daily_naive_sig_nhung_HAC_khong.sum()); V["n_pairs"] = len(sens)
 con = t("03_quan_he_dong_thoi")
@@ -138,7 +167,7 @@ V["tab_fe"] = md(fe[fe.ket_luan != "Không ý nghĩa"][["mat_hang", "Y", "bien",
 # ── ANOVA ────────────────────────────────────────────────────────────────────
 an = t("05_bang_ket_qua_anova")
 V["tab_anova"] = md(an[["Bai", "Nhan_to", "Bien_phu_thuoc", "Mat_hang", "N", "Thong_ke", "df", "p", "q_BH", "Hieu_ung", "Ket_luan"]]
-                    .rename(columns={"Thong_ke": "Wald HAC", "p": "p_HAC"}), floatfmt=".4f")
+                    .rename(columns={"Thong_ke": "Wald HAC", "p": "p_HAC"}), floatfmt=".3f", pcols=("p_HAC", "q_BH"))
 V["tab_anova_ref"] = md(an[["Bai", "Nhan_to", "Bien_phu_thuoc", "Mat_hang", "Tham_chieu", "Gia_dinh"]])
 sp = t("05_do_nhay_p_HAC")
 V["tab_anova_sens"] = md(sp, floatfmt=".4f")
@@ -162,7 +191,40 @@ comp = t("06_ma_tran_hoan_thanh")
 V["tab_comp"] = md(comp.astype(object).where(comp.notna(), "—"))
 V["fig"] = FIGREL
 
+# ── Mô hình dự báo có trọng số và biến quan trọng (notebook 07, 09) ───────────
+sw = t("09_score_w")
+sa = sw[sw.target == "|r|"]
+V["tab_model"] = md(sa[["mat_hang", "mo_hinh", "MAE", "RMSE", "R2_khong_trong_so", "R2_w", "score_w"]].rename(columns={
+    "mat_hang": "Mặt hàng", "mo_hinh": "Mô hình", "R2_khong_trong_so": "R² ngoài mẫu", "R2_w": "R²_w", "score_w": "Score_w"}), floatfmt=".3f")
+pt = t("07_du_bao_test")
+V["test_tu"] = pd.to_datetime(pt.Date).min().strftime("%d/%m/%Y"); V["test_den"] = pd.to_datetime(pt.Date).max().strftime("%d/%m/%Y")
+V["n_test"] = int(sa.n_test.iloc[0])
+CR = {"cn": "Ngô", "cf": "Cà phê"}
+for k, mh in CR.items():
+    s_ = sa[sa.mat_hang == mh]
+    best = s_.loc[s_.R2_khong_trong_so.idxmax()]
+    V[f"r2_best_{k}"] = num(best.R2_khong_trong_so, 3); V[f"best_model_{k}"] = best.mo_hinh.lower()
+    V[f"r2w_best_{k}"] = num(s_.R2_w.max(), 3)
+    V[f"k_{k}"] = num(s_.loc[s_.mo_hinh == "Hồi quy + shrinkage", "k_shrinkage"].iloc[0], 1)
+    lstm = s_[s_.mo_hinh.str.startswith("LSTM")]
+    V[f"lstm_r2_{k}"] = " và ".join(num(v, 3) for v in lstm.R2_khong_trong_so)
+imp = t("09_importance"); imp_n = t("09_importance_nhom")
+for k, mh in CR.items():
+    g = imp_n[(imp_n.target == "|r|") & (imp_n.mat_hang == mh)].sort_values("hang")
+    V[f"g1_{k}"], V[f"g1v_{k}"] = g.nhom_bien.iloc[0], num(g.giam_R2_w.iloc[0], 3)
+    V[f"g2_{k}"], V[f"g2v_{k}"] = g.nhom_bien.iloc[1], num(g.giam_R2_w.iloc[1], 3)
+    v = imp[(imp.target == "|r|") & (imp.mat_hang == mh)].sort_values("hang")
+    for i in range(3):
+        V[f"v{i + 1}_{k}"] = f"{v.mo_ta.iloc[i]} (`{v.bien.iloc[i]}`, {num(v.giam_R2_w.iloc[i], 3)})"
+    V[f"top5_hai_nua_{k}"] = int(v.top5_ca_hai_nua.head(3).astype(str).eq("True").sum())
+V["tab_imp_nhom"] = md(imp_n[imp_n.target == "|r|"][["mat_hang", "hang", "nhom_bien", "so_bien", "giam_R2_w", "giam_R2_w_sd"]].rename(columns={
+    "mat_hang": "Mặt hàng", "hang": "Hạng", "nhom_bien": "Nhóm biến", "so_bien": "Số biến", "giam_R2_w": "Mức giảm R²_w",
+    "giam_R2_w_sd": "Độ lệch chuẩn (30 lần)"}), floatfmt=".3f")
+
 tpl = Template((HERE / "bao_cao_template.md").read_text(encoding="utf-8"))
+# Dấu phẩy thập phân cho mọi giá trị sinh tự động (bảng, phát hiện). Chữ gõ sẵn trong template giữ nguyên,
+# vì ở đó dấu chấm là dấu phân cách hàng nghìn (vd. "B = 2.000", "1.167 tuần").
+V = {k: dau_phay(v) if isinstance(v, str) else v for k, v in V.items()}
 text = tpl.substitute(V)
 DEST.parent.mkdir(parents=True, exist_ok=True)
 DEST.write_text(text, encoding="utf-8")

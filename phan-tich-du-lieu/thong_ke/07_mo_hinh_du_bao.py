@@ -1,5 +1,5 @@
 # %% [markdown]
-# # 07 — Dự báo |r| tuần tới bằng hồi quy tuyến tính và giải thích thang đo (CH6)
+# # 07 — Dự báo |r| tuần tới bằng hồi quy tuyến tính và giải thích thang đo (CH4)
 #
 # **Biến cần dự báo:** `absr_pct` = |r| tuần kế tiếp (%), weekly, từng mặt hàng.
 # **X:** 19 biến trong `pc.SELECTED_X` + biến giả mùa vụ (`pc.season_group`), giống notebook 04.

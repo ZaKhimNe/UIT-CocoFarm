@@ -331,7 +331,7 @@ for out in pred_rows:
 scores = pd.DataFrame(score_rows)
 COLS_CARD = ["mat_hang", "mo_hinh", "score_khong_trong_so", "score_w", "score_w_theo_y"]
 scores = scores[["target"] + COLS_CARD + [c for c in scores.columns if c not in COLS_CARD + ["target"]]]
-pc.save_table(scores, "09_score_w")
+pc.save_table(scores, "09_score_w", decimals=6)   # 6 chữ số: tránh làm tròn hai lần khi báo cáo lấy 3 chữ số
 pd.concat(pred_rows, ignore_index=True).to_csv(pc.TAB / "09_du_bao_test.csv", index=False, float_format="%.6f")
 
 # Thứ hạng theo R² không trọng số và theo R²_w (không cắt) để thấy trọng số có đổi thứ hạng không

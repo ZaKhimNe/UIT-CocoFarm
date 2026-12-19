@@ -2,7 +2,7 @@
 
 *Phần Nhiệm vụ 1–3 của đồ án môn Phân tích dữ liệu. Dữ liệu: Kaggle `zakhim/coffee-and-corn-futures-multi-source-dataset`;
 mã nguồn: GitHub `ZaKhimNe/UIT-CocoFarm` (commit `${commit}`). Toàn bộ số liệu trong báo cáo được sinh tự động bởi
-`phan-tich-du-lieu/thong_ke/build_report.py` từ output của các notebook `01`–`06`; bảng/hình được tham chiếu theo tên file
+`phan-tich-du-lieu/thong_ke/build_report.py` từ output của các notebook `01`–`09`; bảng/hình được tham chiếu theo tên file
 trong `phan-tich-du-lieu/thong_ke/outputs/`.*
 
 ---
@@ -371,7 +371,42 @@ ${tab_anova_concl}
 
 ---
 
-## 8. Thảo luận
+## 8. Mô hình dự báo |r|, trọng số tuần rủi ro và biến quan trọng
+
+Notebook `07` dự báo |r| tuần kế tiếp trên ${n_test} tuần test (${test_tu} – ${test_den}) bằng đường trung bình của train, naive,
+hồi quy tuyến tính và LSTM. Notebook `09` thêm trọng số tuần rủi ro, shrinkage và permutation importance, tham khảo thang đo của cuộc thi
+Kaggle "Hedge fund – Time series forecasting".
+
+**Trọng số.** Mỗi tuần có w ∈ {1, 2, 4}: nhân 2 nếu thuộc giai đoạn rủi ro mùa vụ (ngô T7; cà phê T6–T11), nhân 2 nếu đang ở chế độ
+biến động Cao; chỉ dùng thông tin có tại t. Trọng số dùng khi huấn luyện (`sample_weight = sqrt(w + 1)`) và trong thang đo
+R²_w = 1 − Σw(y − ŷ)² / Σw(y − ȳ_train)². Score_w = √max(R²_w, 0).
+
+**Shrinkage.** Dự báo được kéo về trung bình train: ŷ′ = ȳ_train + k(ŷ − ȳ_train), k chọn trên 15% tuần cuối của train, không nhìn
+test: k = ${k_cn} với ngô, ${k_cf} với cà phê.
+
+**Bảng 29.** Kết quả dự báo |r| trên tập test (`09_score_w.csv`).
+
+${tab_model}
+
+- R² ngoài mẫu tốt nhất thuộc ${best_model_cn}: ngô ${r2_best_cn}, cà phê ${r2_best_cf} (${best_model_cf}). R²_w tốt nhất:
+  ngô ${r2w_best_cn}, cà phê ${r2w_best_cf}. Mức cải thiện so với đường trung bình nhỏ và chưa có khoảng tin cậy.
+- LSTM, kể cả bản có trọng số, không tốt hơn đường trung bình ở mặt hàng nào (R² ngoài mẫu: ngô ${lstm_r2_cn}; cà phê ${lstm_r2_cf}).
+- Biến quan trọng (permutation importance của hồi quy có trọng số trên tập test: mức giảm R²_w khi xáo trộn một biến 30 lần; Hình 20,
+  Bảng 30). Ngô: nhóm ${g1_cn} (${g1v_cn}) và ${g2_cn} (${g2v_cn}) quan trọng nhất; ba biến dẫn đầu là ${v1_cn}, ${v2_cn} và ${v3_cn}
+  (${top5_hai_nua_cn}/3 biến giữ top 5 ở cả hai nửa tập test). Cà phê: chỉ ${v1_cf} đóng góp đáng kể; nhóm ${g1_cf} (${g1v_cf}).
+- Importance đo mô hình dựa vào biến nào, không đo quan hệ nhân quả.
+
+![Hình 19](${fig}/H19_du_bao_test.png)
+
+![Hình 20](${fig}/H20_importance.png)
+
+**Bảng 30.** Permutation importance theo nhóm biến, target |r| (`09_importance_nhom.csv`).
+
+${tab_imp_nhom}
+
+---
+
+## 9. Thảo luận
 
 **Phát hiện quan trọng.** (1) Hướng giá tuần kế tiếp gần như không liên hệ với các yếu tố quan sát được tại t: liên hệ trong mẫu yếu, R²
 ngoài mẫu âm. Điều này nhất quán với kết quả mô hình của repo (AUC test của các baseline trong CHANGELOG, lượt 13/11, từ khoảng 0,40 đến 0,66; chỉ 5/20 cặp
@@ -395,7 +430,7 @@ của cà phê yếu (có thể do `volatility_20d` 20 phiên phản ứng chậ
 
 ---
 
-## 9. Hạn chế và cải tiến
+## 10. Hạn chế và cải tiến
 
 **Hạn chế dữ liệu.** Thời tiết là trung bình 5 vùng và là reanalysis (có hiệu chỉnh hồi tố); chuỗi giá liên tục từ Yahoo có bước nhảy roll
 chưa khử hết ở cà phê (18/119 lần roll lệch ngày, `label_check_report.txt`); 22 năm chỉ chứa khoảng 17 đợt ENSO; ngưỡng nhãn khác nhau
@@ -407,7 +442,7 @@ tuyến tính; kết luận chỉ là liên hệ thống kê trên dữ liệu q
 **Nguy cơ sai lệch.** Dương tính giả do nhiều phép thử (đã dùng BH, nhưng giữa các họ kiểm định chưa hiệu chỉnh chung); nhiễu do chu kỳ
 năm (đã kiểm tra bằng FE tháng); lựa chọn biến dựa trên tri thức có trước, không dựa trên kết quả.
 
-**Bảng 29.** Cải tiến đề xuất.
+**Bảng 31.** Cải tiến đề xuất.
 
 | Cải tiến | Vấn đề giải quyết | Lợi ích kỳ vọng | Chi phí | Ưu tiên | Cách kiểm chứng |
 |---|---|---|---|---|---|
@@ -421,7 +456,7 @@ năm (đã kiểm tra bằng FE tháng); lựa chọn biến dựa trên tri th�
 
 ---
 
-## 10. Kết luận
+## 11. Kết luận
 
 - **CH1:** Lợi suất tuần của cả hai mặt hàng có trung bình không khác 0, đuôi dày; cà phê biến động hơn ngô khoảng 1,2 lần, và biến động
   thay đổi mạnh theo năm.
